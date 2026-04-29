@@ -1,0 +1,6 @@
+{
+  "version": "2.0",
+  "versionCode": 5,
+  "downloadUrl": "https://studio-4604355629-9a458.web.app/QueueScreens.apk",
+  "releaseNotes": "Version 2.0 - Removed Firebase dependencies, direct API calls only"
+}

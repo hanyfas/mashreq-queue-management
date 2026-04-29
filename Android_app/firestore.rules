@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    match /accounts/{accountId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn();
+
+      match /branches/{branchId} {
+        allow get, list: if true;
+        allow create, update, delete: if isSignedIn();
+
+        match /screens/{screenId} {
+          allow get, list: if true;
+          allow create, update, delete: if isSignedIn();
+        }
+
+        match /queueData/{documentId} {
+          allow get, list: if true;
+          allow create, update, delete: if isSignedIn();
+        }
+
+        // Display reads its own row for screenshotCaptureToken; writes go via Cloud Functions (Admin).
+        match /telemetry/{deviceCode} {
+          allow get, list: if true;
+          allow create, update, delete: if isSignedIn();
+        }
+
+        match /telemetryFolders/{folderId} {
+          allow get, list: if true;
+          allow create, update, delete: if isSignedIn();
+        }
+      }
+    }
+
+    match /settings/{settingId} {
+      allow get: if true;
+      allow write: if isSignedIn();
+    }
+  }
+}

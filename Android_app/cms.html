@@ -1,0 +1,2798 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Queue Screens — CMS</title>
+  <!-- screenApi defaults: key in Base64 field h (not plaintext). Set scripts/.embedded-key.local or SCREEN_API_KEY, then: npm run inject:embedded -->
+  <script>
+    window.__EMBEDDED_SCREEN_DEFAULTS__ = {"url":"https://studio-4604355629-9a458.web.app","h":"QUl6YVN5RHpPV2kxV0hkMTBGNU5qbWpvc3BxS3RWcUV4OHYtcnVz"};
+  </script>
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem("cmsTheme");
+        if (s === "dark" || s === "light") {
+          document.documentElement.setAttribute("data-cms-theme", s);
+        } else if (
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches
+        ) {
+          document.documentElement.setAttribute("data-cms-theme", "dark");
+        } else {
+          document.documentElement.setAttribute("data-cms-theme", "light");
+        }
+      } catch (_e) {
+        document.documentElement.setAttribute("data-cms-theme", "light");
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --accent: #ff5e00;
+      --bg: #f0f1f3;
+      --card: #fff;
+      --text: #1a1a1a;
+      --muted: #666;
+      --border: #e5e5e5;
+      --sidebar-w: 248px;
+      --topbar-h: 52px;
+      --success: #22c55e;
+      --topbar-text: #fff;
+    }
+
+    [data-cms-theme="dark"] {
+      color-scheme: dark;
+      --accent: #f97316;
+      --bg: #121214;
+      --card: #1e1e20;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --border: #2a2a2e;
+      --success: #4ade80;
+      --topbar-text: #fafafa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .cms-app {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      min-height: 100dvh;
+    }
+
+    .cms-topbar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      min-height: var(--topbar-h);
+      padding: 0.5rem 1rem 0.5rem 1.25rem;
+      background: linear-gradient(135deg, #ff6b35, #ff8b5a);
+      color: var(--topbar-text);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    [data-cms-theme="dark"] .cms-topbar {
+      background: linear-gradient(180deg, #1a1a1e 0%, #121214 100%);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-cms-theme="dark"] .cms-topbar-brand h1 {
+      color: var(--accent);
+    }
+
+    .cms-topbar-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      min-width: 0;
+    }
+
+    .cms-topbar-brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .cms-topbar-brand span {
+      font-size: 0.72rem;
+      opacity: 0.92;
+      font-weight: 500;
+    }
+
+    .cms-topbar-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cms-topbar-nav button {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.95);
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 0.45rem 0.7rem;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cms-topbar-nav button:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .cms-topbar-nav button.active {
+      background: rgba(255, 255, 255, 0.28);
+      color: #fff;
+    }
+
+    [data-cms-theme="dark"] .cms-topbar-nav button {
+      color: rgba(250, 250, 250, 0.92);
+    }
+
+    [data-cms-theme="dark"] .cms-topbar-nav button.active {
+      background: rgba(249, 115, 22, 0.22);
+      color: #fff;
+    }
+
+    .cms-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .cms-topbar-actions .cms-queue-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--accent);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .cms-topbar-actions .cms-queue-link:hover {
+      background: #fff;
+    }
+
+    [data-cms-theme="dark"] .cms-topbar-actions .cms-queue-link {
+      background: rgba(30, 30, 32, 0.95);
+      color: var(--accent);
+      border-color: var(--border);
+    }
+
+    [data-cms-theme="dark"] .cms-topbar-actions .cms-queue-link:hover {
+      background: #27272a;
+    }
+
+    .cms-theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      padding: 0;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--topbar-text);
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .cms-theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    [data-cms-theme="dark"] .cms-theme-toggle {
+      border-color: var(--border);
+      background: #27272a;
+    }
+
+    [data-cms-theme="dark"] .cms-theme-toggle:hover {
+      background: #3f3f46;
+    }
+
+    #cmsSidebarToggle {
+      display: none;
+      padding: 0.4rem 0.65rem;
+      font-size: 1.1rem;
+      line-height: 1;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+    }
+
+    .cms-body {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+    }
+
+    .cms-sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      z-index: 50;
+    }
+
+    .cms-sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.75rem 0.65rem;
+    }
+
+    .cms-sidebar-nav .cms-side-nav {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-bottom: 0.35rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid transparent;
+    }
+
+    .cms-sidebar-nav .cms-side-nav:hover {
+      background: var(--bg);
+      border-color: var(--border);
+    }
+
+    .cms-sidebar-nav .cms-side-nav.active {
+      background: rgba(255, 94, 0, 0.1);
+      color: var(--accent);
+      border-color: rgba(255, 94, 0, 0.25);
+    }
+
+    .cms-sidebar-footer {
+      padding: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .cms-main {
+      flex: 1;
+      min-width: 0;
+      overflow-y: auto;
+      padding: 1rem 1.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .cms-page {
+      display: none;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cms-page.active {
+      display: block;
+    }
+
+    .cms-page .card:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 960px) {
+      #cmsSidebarToggle {
+        display: inline-flex;
+      }
+
+      .cms-sidebar {
+        position: fixed;
+        left: 0;
+        top: 56px;
+        height: calc(100dvh - 56px);
+        transform: translateX(-102%);
+        transition: transform 0.2s ease;
+        box-shadow: 8px 0 24px rgba(0, 0, 0, 0.12);
+      }
+
+      .cms-app.sidebar-open .cms-sidebar {
+        transform: translateX(0);
+      }
+
+      .cms-app.sidebar-open .cms-sidebar-backdrop {
+        display: block;
+      }
+
+      .cms-sidebar-backdrop {
+        display: none;
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: 56px;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.35);
+        z-index: 40;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .cms-main .card input[type="text"],
+    .cms-main .card input[type="url"],
+    .cms-main .card input[type="password"],
+    .cms-main .card textarea,
+    .cms-main .card select {
+      max-width: min(720px, 100%);
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="password"],
+    textarea,
+    select {
+      width: 100%;
+      max-width: min(720px, 100%);
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+      max-width: 100%;
+    }
+
+    .row {
+      margin-bottom: 0.85rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    button.secondary {
+      background: #fff;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+    }
+
+    button.small {
+      padding: 0.35rem 0.6rem;
+      font-size: 0.78rem;
+    }
+
+    #shotModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(0, 0, 0, 0.82);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    #shotModal.open {
+      display: flex;
+    }
+
+    #shotModalInner {
+      position: relative;
+      max-width: 96vw;
+      max-height: 92vh;
+    }
+
+    #shotModalInner img {
+      display: block;
+      max-width: 96vw;
+      max-height: 92vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    #shotModalClose {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #fff;
+      color: #333;
+      font-size: 1.4rem;
+      line-height: 1;
+      border: 2px solid #ccc;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .thumb-shot {
+      height: 44px;
+      max-width: 80px;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .cms-sidebar-folders {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.75rem 0.65rem 0;
+    }
+
+    .cms-app.cms-on-devices .cms-sidebar-folders {
+      display: block;
+    }
+
+    .cms-sidebar-placeholder {
+      display: block;
+      padding: 0.75rem 0.65rem;
+      flex: 1;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .cms-app.cms-on-devices .cms-sidebar-placeholder {
+      display: none;
+    }
+
+    .cms-sidebar-folders-title {
+      margin: 0 0 0.55rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .telemetry-bulk-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+      margin: 0 0 0.75rem;
+      padding: 0.65rem 0.85rem;
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .telemetry-bulk-bar select {
+      max-width: 220px;
+      font-size: 0.85rem;
+    }
+
+    .telemetry-table-wrap {
+      overflow-x: auto;
+    }
+
+    th.telemetry-col-cb,
+    td.telemetry-col-cb {
+      width: 36px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    td.telemetry-col-cb input {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    th.telemetry-col-name,
+    td.telemetry-col-name {
+      max-width: 180px;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .folder-chips {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .folder-chips>li {
+      margin-bottom: 0.4rem;
+    }
+
+    .folder-chips li.folder-manage-row {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .folder-chips .folder-filter-btn {
+      flex: 1;
+      width: auto;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 0.4rem 0.55rem;
+    }
+
+    .folder-chips .folder-filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .folder-chips .folder-del-btn {
+      flex: 0 0 auto;
+      padding: 0.28rem 0.45rem;
+      font-size: 0.7rem;
+      min-width: 2rem;
+    }
+
+    .new-folder-row {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .new-folder-row input {
+      flex: 1;
+      min-width: 110px;
+      max-width: none;
+    }
+
+    .folder-display-cell {
+      font-size: 0.82rem;
+      max-width: 140px;
+    }
+
+    #deviceEditModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10001;
+      background: rgba(0, 0, 0, 0.5);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    #deviceEditModal.open {
+      display: flex;
+    }
+
+    #deviceEditModal .modal-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.25rem;
+      max-width: 460px;
+      width: 100%;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    }
+
+    #deviceEditModal h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .pill.on {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .pill.off {
+      background: #f0f0f0;
+      color: #666;
+    }
+
+    [data-cms-theme="dark"] .pill.on {
+      background: rgba(74, 222, 128, 0.16);
+      color: var(--success);
+    }
+
+    [data-cms-theme="dark"] .pill.off {
+      background: #27272a;
+      color: var(--muted);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 0.5rem 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .mono {
+      font-family: ui-monospace, monospace;
+      font-size: 0.8rem;
+    }
+
+    #statusBar {
+      margin: 0;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      display: none;
+      border: 1px solid var(--border);
+    }
+
+    #statusBar.ok {
+      display: block;
+      background: #e8f8ef;
+      color: #0d5c2f;
+    }
+
+    #statusBar.err {
+      display: block;
+      background: #fdeaea;
+      color: #9b1c1c;
+    }
+
+    [data-cms-theme="dark"] #statusBar.ok {
+      background: rgba(74, 222, 128, 0.12);
+      color: #86efac;
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+
+    [data-cms-theme="dark"] #statusBar.err {
+      background: rgba(248, 113, 113, 0.12);
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    [data-cms-theme="dark"] input[type="text"],
+    [data-cms-theme="dark"] input[type="url"],
+    [data-cms-theme="dark"] input[type="password"],
+    [data-cms-theme="dark"] input[type="number"],
+    [data-cms-theme="dark"] textarea,
+    [data-cms-theme="dark"] select {
+      background: #18181b;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    [data-cms-theme="dark"] button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+
+    [data-cms-theme="dark"] .telemetry-bulk-bar {
+      background: #18181b;
+      border-color: var(--border);
+    }
+
+    [data-cms-theme="dark"] .folder-chips .folder-filter-btn.active {
+      color: #fff;
+    }
+
+    [data-cms-theme="dark"] #shotModal {
+      background: rgba(0, 0, 0, 0.88);
+    }
+
+    .screens-dashboard-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .screens-dashboard-head h2 {
+      margin-bottom: 0.35rem;
+    }
+
+    .screens-stat-grid {
+      display: flex;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .screen-stat-box {
+      min-width: 86px;
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.02);
+      text-align: center;
+    }
+
+    [data-cms-theme="dark"] .screen-stat-box {
+      background: #18181b;
+    }
+
+    .screen-stat-box__label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .screen-stat-box__value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .screen-stat-box--active {
+      background: rgba(74, 222, 128, 0.12);
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+
+    .screen-stat-box--active .screen-stat-box__value {
+      color: var(--success);
+    }
+
+    .screens-master-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 1rem;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    [data-cms-theme="dark"] .screens-master-bar {
+      background: #18181b;
+    }
+
+    .screens-master-label {
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--text);
+      margin-right: 0.25rem;
+    }
+
+    .screens-master-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .master-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .master-pill:hover {
+      border-color: var(--accent);
+    }
+
+    .master-pill-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid var(--muted);
+      flex-shrink: 0;
+    }
+
+    .master-pill.is-selected {
+      border-color: var(--accent);
+      background: rgba(249, 115, 22, 0.1);
+    }
+
+    .master-pill.is-selected .master-pill-dot {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .screens-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .screen-duty-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 0.95rem;
+      background: var(--card);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    [data-cms-theme="dark"] .screen-duty-card {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .screen-duty-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .screen-duty-card__id {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .screen-duty-toggle {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      background: #d4d4d8;
+      transition: background 0.2s ease;
+    }
+
+    [data-cms-theme="dark"] .screen-duty-toggle {
+      background: #3f3f46;
+    }
+
+    .screen-duty-toggle[aria-pressed="true"] {
+      background: var(--accent);
+    }
+
+    .screen-duty-toggle__knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease;
+      pointer-events: none;
+    }
+
+    .screen-duty-toggle[aria-pressed="true"] .screen-duty-toggle__knob {
+      transform: translateX(24px);
+    }
+
+    .screen-duty-card__agent-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .screen-duty-card__agent-icon {
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    [data-cms-theme="dark"] .screen-duty-card__agent-icon {
+      background: #27272a;
+    }
+
+    .screen-card-agent-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.2rem 0;
+      font-family: inherit;
+    }
+
+    .screen-card-agent-input:focus {
+      outline: none;
+      border-bottom-color: var(--accent);
+      color: var(--text);
+    }
+
+    .screen-duty-card__status {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .screen-duty-card__status.is-open {
+      color: var(--success);
+    }
+
+    .screen-duty-card__status.is-closed {
+      color: var(--muted);
+    }
+
+    .screen-duty-card__doc {
+      margin-top: 0.45rem;
+      font-size: 0.65rem;
+      color: var(--muted);
+      font-family: ui-monospace, monospace;
+      word-break: break-all;
+    }
+
+    .screen-duty-card__foot {
+      margin-top: 0.55rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.35rem;
+    }
+
+    .screen-card-delete.small {
+      font-size: 0.72rem;
+      padding: 0.28rem 0.5rem;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cms-app" id="cmsApp">
+    <header class="cms-topbar">
+      <div class="cms-topbar-brand">
+        <h1>Queue Screens CMS</h1>
+        <span>Branch, screens &amp; devices</span>
+      </div>
+      <nav class="cms-topbar-nav" aria-label="Sections">
+        <button type="button" data-cms-page="devices">Devices</button>
+        <button type="button" data-cms-page="connection">Connection</button>
+        <button type="button" data-cms-page="branch">Branch</button>
+        <button type="button" data-cms-page="screens">Screens</button>
+        <button type="button" data-cms-page="overview">Overview</button>
+      </nav>
+      <div class="cms-topbar-actions">
+        <button type="button" id="cmsThemeToggle" class="cms-theme-toggle" aria-label="Toggle color theme">🌙</button>
+        <a class="cms-queue-link" href="./index.html" target="_blank" rel="noopener noreferrer">Open queue display</a>
+        <button type="button" id="cmsSidebarToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </header>
+    <div class="cms-body">
+      <aside class="cms-sidebar" id="cmsSidebar" aria-label="Device folders">
+        <div id="cmsSidebarPlaceholder" class="cms-sidebar-placeholder">
+          Open <strong>Devices</strong> in the top menu to filter by folder and create folders here.
+        </div>
+        <div id="cmsSidebarFolderPanel" class="cms-sidebar-folders">
+          <h3 class="cms-sidebar-folders-title">Folders</h3>
+          <div class="new-folder-row">
+            <input type="text" id="newFolderName" placeholder="New folder name" maxlength="120" />
+            <button type="button" id="btnCreateFolder" class="small">Create</button>
+          </div>
+          <ul id="folderFilterList" class="folder-chips"></ul>
+        </div>
+        <div class="cms-sidebar-footer">
+          Sections: use the top bar. Folders apply to the Devices list. Keep your API key private.
+        </div>
+      </aside>
+      <div class="cms-sidebar-backdrop" id="cmsSidebarBackdrop" aria-hidden="true"></div>
+      <main class="cms-main">
+        <div id="statusBar" role="status" aria-live="polite"></div>
+
+        <div id="cms-page-overview" class="cms-page active">
+          <div class="card">
+            <h2>Overview</h2>
+            <p class="hint" style="margin-top: 0;">Welcome. Use the <strong>top bar</strong> to switch sections. Your
+              last section is remembered on this device. Folders for devices appear in the <strong>left panel</strong>
+              when you open Devices.</p>
+            <ul class="hint" style="margin: 0.5rem 0 0; padding-left: 1.2rem;">
+              <li><strong>Connection</strong> — backend URL, bearer key, account ID (saved in this browser).</li>
+              <li><strong>Branch</strong> — branch endpoint ID from your database list, plus off-duty message.</li>
+              <li><strong>Screens</strong> — duty-style cards, master open/close, toggles and staff names; create new rows below.</li>
+              <li><strong>Devices</strong> — heartbeats, folders, screenshots, CMS overrides per device.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="cms-page-connection" class="cms-page">
+          <div class="card">
+            <h2>API connection</h2>
+      <div class="row">
+        <label for="baseUrl">Backend base URL</label>
+        <input type="url" id="baseUrl" placeholder="https://studio-4604355629-9a458.web.app" autocomplete="off" />
+        <p class="hint">Same origin as the queue app (Firebase Hosting). No trailing slash. Path is always <span
+            class="mono">/api/…</span>.</p>
+      </div>
+      <div class="row">
+        <label for="apiKey">API key (Bearer)</label>
+        <input type="password" id="apiKey" placeholder="SCREEN_API_KEY / extension secret" autocomplete="off" />
+        <p class="hint">If this field is empty on first visit, the page can fill it from the embedded bundle (same as the queue app). You can still paste your own key; <strong>Save connection</strong> stores it in this browser.</p>
+      </div>
+      <div class="row">
+        <label for="accountId">Account ID</label>
+        <input type="text" id="accountId" value="Mashreq" />
+      </div>
+      <input type="hidden" id="branchId" value="Dubai-Mall" />
+      <p class="hint">Choose the active branch under <strong>Branch</strong> (dropdown from Firestore). It is stored
+        with this connection in the browser.</p>
+      <div class="actions">
+        <button type="button" id="btnSaveConn">Save connection</button>
+        <button type="button" class="secondary" id="btnTest">Test <span class="mono">/api/health</span> (no key)</button>
+        <button type="button" class="secondary" id="btnTestAuth">Test API key</button>
+      </div>
+      <p class="hint" style="margin-top: 0.75rem;"><strong>401 on <span class="mono">/api/…</span>?</strong> Only
+        <span class="mono">/api/health</span> is public. Everything else needs the same string as Cloud Function secret
+        <span class="mono">SCREEN_API_KEY</span> in <span class="mono">Authorization: Bearer …</span>. Re-paste the key,
+        click <strong>Save connection</strong>, then <strong>Test API key</strong>.</p>
+          </div>
+        </div>
+
+        <div id="cms-page-branch" class="cms-page">
+          <div class="card">
+            <h2>Branch — endpoint &amp; custom message (off-duty text)</h2>
+      <div class="row">
+        <label for="branchPicker">Branch endpoint ID</label>
+        <select id="branchPicker">
+          <option value="">Open this tab or click Refresh to load branches (needs API key on Connection)</option>
+        </select>
+        <p class="hint">List from <span class="mono">GET …/accounts/{accountId}/branches</span> (same account as
+          <strong>Connection</strong>). Firestore path: <span class="mono">accounts/{account}/branches/{branch}</span>.
+          Choosing a branch saves it in this browser, loads <strong>customMessage</strong>, and refreshes
+          <strong>Screens</strong>.</p>
+      </div>
+      <div class="actions" style="margin-top: 0;">
+        <button type="button" class="secondary small" id="btnRefreshBranchesList">Refresh branch list</button>
+      </div>
+      <div class="row">
+        <label for="customMessage">customMessage</label>
+        <textarea id="customMessage"></textarea>
+      </div>
+      <div class="actions">
+        <button type="button" id="btnLoadBranch">Load from Firestore</button>
+        <button type="button" id="btnSaveBranch">Save to Firestore</button>
+      </div>
+          </div>
+        </div>
+
+        <div id="cms-page-screens" class="cms-page">
+          <div class="card">
+            <div class="screens-dashboard-head">
+              <div>
+                <h2>Screens</h2>
+                <p class="hint" style="margin-top: 0;">Branch counters — match the duty board: toggle each screen,
+                  edit staff name, or use <strong>Master Control</strong>. List uses the active branch from the
+                  <strong>Branch</strong> section. <span class="mono">PATCH …/screens/{screenId}</span>.</p>
+              </div>
+              <div class="screens-stat-grid" aria-live="polite">
+                <div class="screen-stat-box">
+                  <div class="screen-stat-box__label">TOTAL</div>
+                  <div class="screen-stat-box__value" id="screensStatTotal">0</div>
+                </div>
+                <div class="screen-stat-box screen-stat-box--active">
+                  <div class="screen-stat-box__label">ACTIVE</div>
+                  <div class="screen-stat-box__value" id="screensStatActive">0</div>
+                </div>
+              </div>
+            </div>
+            <div class="screens-master-bar">
+              <span class="screens-master-label">Master Control</span>
+              <div class="screens-master-options" role="group" aria-label="Set all screens">
+                <button type="button" class="master-pill" id="btnScreensOpenAll"><span class="master-pill-dot" aria-hidden="true"></span>Open All</button>
+                <button type="button" class="master-pill" id="btnScreensCloseAll"><span class="master-pill-dot" aria-hidden="true"></span>Close All</button>
+              </div>
+            </div>
+            <div class="actions" style="margin-bottom: 1rem;">
+              <button type="button" id="btnLoadScreens">Refresh screen list</button>
+            </div>
+            <div id="screensCards" class="screens-cards-grid"></div>
+            <p class="hint" id="screensEmpty" style="margin-top: 0.75rem;">No screens loaded. Click Refresh (connection required).</p>
+          </div>
+
+          <div class="card">
+            <h2>Create screen row</h2>
+      <div class="row">
+        <label for="newScreenId">New screenId (string)</label>
+        <input type="text" id="newScreenId" placeholder="e.g. 1" />
+      </div>
+      <div class="row">
+        <label for="newStatus">status</label>
+        <select id="newStatus">
+          <option value="on">on</option>
+          <option value="off" selected>off</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="newAgent">agent</label>
+        <input type="text" id="newAgent" placeholder="Name shown on display" />
+      </div>
+      <div class="actions">
+        <button type="button" id="btnCreateScreen">POST create screen</button>
+      </div>
+          </div>
+        </div>
+
+        <div id="cms-page-devices" class="cms-page">
+          <div class="card">
+            <h2>Devices</h2>
+      <p class="hint" style="margin-top: 0;"><strong>Online</strong> means the last heartbeat was within
+        <strong id="onlineWindowLabel">15</strong> minutes (not “page open right now”). Use the <strong>left panel</strong>
+        for folders. Select rows below, then <strong>Move to folder</strong> or <strong>Remove selected</strong> (only
+        <strong>stale</strong> devices can be removed). <strong>Capture</strong> requests a new screenshot from one device at a time via
+        <strong>Edit</strong> for display name, CMS screen, layout, ticker, notes. Firestore: <span class="mono">cmsDisplayName</span>,
+        <span class="mono">telemetryFolders</span>, <span class="mono">cmsFolderId</span>.</p>
+      <div class="row" style="margin-top: 0.75rem;">
+        <label for="onlineMinutes">Online window (minutes)</label>
+        <input type="number" id="onlineMinutes" value="15" min="1" max="1440" style="max-width: 120px;" />
+      </div>
+      <div class="actions">
+        <button type="button" id="btnLoadTelemetry">Load devices</button>
+      </div>
+      <div id="telemetryBulkBar" class="telemetry-bulk-bar">
+        <span id="telemetrySelectionCount" class="hint" style="margin: 0;">No selection</span>
+        <select id="bulkMoveFolderSelect" aria-label="Target folder"></select>
+        <button type="button" id="btnBulkMoveFolder" class="small">Move to folder</button>
+        <button type="button" id="btnBulkRemove" class="small secondary">Remove selected</button>
+      </div>
+      <div class="telemetry-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="telemetry-col-cb"><input type="checkbox" id="telemetrySelectAll" title="Select all (visible rows)" aria-label="Select all visible devices" /></th>
+              <th>Name</th>
+              <th>deviceCode</th>
+              <th>screenId</th>
+              <th>CMS screen</th>
+              <th>Online</th>
+              <th>appVersion</th>
+              <th>screenStatus</th>
+              <th>Last heartbeat</th>
+              <th>Folder</th>
+              <th>Last screenshot</th>
+            </tr>
+          </thead>
+          <tbody id="telemetryBody"></tbody>
+        </table>
+      </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="shotModal" role="dialog" aria-modal="true">
+    <div id="shotModalInner">
+      <button type="button" id="shotModalClose" aria-label="Close">&times;</button>
+      <img id="shotModalImg" alt="Device screenshot" />
+    </div>
+  </div>
+
+  <div id="deviceEditModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Edit device</h3>
+      <p class="hint" style="margin-top: 0;">Saves to Firestore via <span class="mono">PATCH …/telemetry/{deviceCode}</span>.
+        Clear <strong>CMS screen</strong> or <strong>layout</strong> to remove that override. Layout must be one of:
+        normal, ultrawide, vertical, split.</p>
+      <div class="row">
+        <label for="deviceEditCode">deviceCode</label>
+        <input type="text" id="deviceEditCode" readonly />
+      </div>
+      <div class="row">
+        <label for="deviceEditDisplayName">Display name</label>
+        <input type="text" id="deviceEditDisplayName" maxlength="120" placeholder="Shown in device list (optional)" autocomplete="off" />
+        <p class="hint">Stored as <span class="mono">cmsDisplayName</span> on the telemetry document. Clear to remove.</p>
+      </div>
+      <div class="row">
+        <label for="deviceEditAssign">CMS-assigned screen (counter number)</label>
+        <input type="number" id="deviceEditAssign" min="1" placeholder="Empty = clear CMS assignment" />
+      </div>
+      <div class="row">
+        <label for="deviceEditLayout">CMS layout type</label>
+        <select id="deviceEditLayout">
+          <option value="">(no CMS layout — clear override)</option>
+          <option value="normal">Normal</option>
+          <option value="ultrawide">Ultra wide</option>
+          <option value="vertical">Vertical</option>
+          <option value="split">Split</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="deviceEditTicker">Waiting ticker (same as pressing “5” on the unit)</label>
+        <select id="deviceEditTicker">
+          <option value="">(no CMS override — device / key “5” only)</option>
+          <option value="show">Show waiting ticker</option>
+          <option value="hide">Hide waiting ticker</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="deviceEditFolder">CMS folder</label>
+        <select id="deviceEditFolder">
+          <option value="">(Unassigned — not in any folder)</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="deviceEditNotes">Staff notes</label>
+        <textarea id="deviceEditNotes" placeholder="Optional notes (shown in device list)"></textarea>
+      </div>
+      <div class="actions" style="margin-top: 1rem;">
+        <button type="button" id="deviceEditSave">Save</button>
+        <button type="button" class="secondary" id="deviceEditCancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var LS = "queueCmsConfig";
+
+      function loadCfg() {
+        try {
+          return JSON.parse(localStorage.getItem(LS) || "{}");
+        } catch (_e) {
+          return {};
+        }
+      }
+
+      function saveCfg() {
+        var c = {
+          baseUrl: document.getElementById("baseUrl").value.trim().replace(/\/+$/, ""),
+          apiKey: document.getElementById("apiKey").value.trim(),
+          accountId: document.getElementById("accountId").value.trim(),
+          branchId: document.getElementById("branchId").value.trim(),
+        };
+        localStorage.setItem(LS, JSON.stringify(c));
+      }
+
+      function decodeEmbeddedScreenDefaults() {
+        var emb =
+          typeof window.__EMBEDDED_SCREEN_DEFAULTS__ === "object" &&
+          window.__EMBEDDED_SCREEN_DEFAULTS__
+            ? window.__EMBEDDED_SCREEN_DEFAULTS__
+            : null;
+        if (!emb) return { url: "", key: "" };
+        var url = emb.url != null ? String(emb.url).trim().replace(/\/+$/, "") : "";
+        var key = "";
+        var hb64 = emb.h != null ? String(emb.h).replace(/\s/g, "") : "";
+        if (hb64 && typeof atob === "function") {
+          try {
+            key = atob(hb64);
+          } catch (_e) {
+            key = "";
+          }
+        }
+        if (!key && emb.apiKey != null) key = String(emb.apiKey).trim();
+        return { url: url, key: key };
+      }
+
+      function applyCfg() {
+        var c = loadCfg();
+        var emb = decodeEmbeddedScreenDefaults();
+        var savedUrl = (c.baseUrl || "").trim();
+        var savedKey = (c.apiKey || "").trim();
+        document.getElementById("baseUrl").value = savedUrl || emb.url || "";
+        document.getElementById("apiKey").value = savedKey || emb.key || "";
+        document.getElementById("accountId").value = c.accountId || "Mashreq";
+        document.getElementById("branchId").value = c.branchId || "Dubai-Mall";
+        if (!document.getElementById("baseUrl").value) {
+          try {
+            document.getElementById("baseUrl").value = window.location.origin;
+          } catch (_e) { }
+        }
+      }
+
+      function showStatus(ok, msg) {
+        var el = document.getElementById("statusBar");
+        el.className = ok ? "ok" : "err";
+        el.textContent = msg;
+      }
+
+      function base() {
+        var u = document.getElementById("baseUrl").value.trim().replace(/\/+$/, "");
+        if (!u) throw new Error("Set backend base URL");
+        return u;
+      }
+
+      function key() {
+        var k = (document.getElementById("apiKey").value || "").trim();
+        if (!k) throw new Error("Set API key (same value as Functions secret SCREEN_API_KEY)");
+        return k;
+      }
+
+      function acc() {
+        return encodeURIComponent(document.getElementById("accountId").value.trim());
+      }
+
+      function br() {
+        return encodeURIComponent(document.getElementById("branchId").value.trim());
+      }
+
+      function api(path, opts) {
+        opts = opts || {};
+        var url = base() + path;
+        var headers = {
+          Accept: "application/json",
+          Authorization: "Bearer " + key(),
+        };
+        if (opts.body && typeof opts.body === "object") {
+          headers["Content-Type"] = "application/json";
+          opts.body = JSON.stringify(opts.body);
+        }
+        return fetch(url, {
+          method: opts.method || "GET",
+          headers: headers,
+          body: opts.body,
+        }).then(function (res) {
+          return res.text().then(function (text) {
+            var data = null;
+            try {
+              data = text ? JSON.parse(text) : null;
+            } catch (_e) {
+              data = { raw: text };
+            }
+            if (!res.ok) {
+              var err = (data && data.error) || text || res.statusText;
+              if (res.status === 401) {
+                err =
+                  "401 Unauthorized — " +
+                  err +
+                  (data && data.hint ? " " + data.hint : "") +
+                  " Fix: run `firebase functions:secrets:set SCREEN_API_KEY`, redeploy `screenApi`, paste that exact value here, Save connection.";
+              }
+              throw new Error(err);
+            }
+            return data;
+          });
+        });
+      }
+
+      document.getElementById("btnSaveConn").addEventListener("click", function () {
+        try {
+          saveCfg();
+          showStatus(true, "Connection saved in this browser.");
+        } catch (e) {
+          showStatus(false, String(e.message || e));
+        }
+      });
+
+      document.getElementById("btnTest").addEventListener("click", function () {
+        var u = base() + "/api/health";
+        fetch(u)
+          .then(function (r) {
+            return r.json();
+          })
+          .then(function (j) {
+            showStatus(true, "Health: " + JSON.stringify(j));
+          })
+          .catch(function (e) {
+            showStatus(false, "Health check failed: " + (e.message || e));
+          });
+      });
+
+      document.getElementById("btnTestAuth").addEventListener("click", function () {
+        api("/api/accounts/" + acc() + "/branches/" + br())
+          .then(function (data) {
+            showStatus(true, "API key OK — branch doc loaded (id: " + (data.id || "") + ").");
+          })
+          .catch(function (e) {
+            showStatus(false, String(e.message || e));
+          });
+      });
+
+      document.getElementById("btnLoadBranch").addEventListener("click", function () {
+        api("/api/accounts/" + acc() + "/branches/" + br())
+          .then(function (data) {
+            document.getElementById("customMessage").value =
+              data.customMessage != null ? String(data.customMessage) : "";
+            showStatus(true, "Branch loaded.");
+          })
+          .catch(function (e) {
+            showStatus(false, String(e.message || e));
+          });
+      });
+
+      document.getElementById("btnSaveBranch").addEventListener("click", function () {
+        api("/api/accounts/" + acc() + "/branches/" + br(), {
+          method: "PATCH",
+          body: { customMessage: document.getElementById("customMessage").value },
+        })
+          .then(function () {
+            showStatus(true, "Branch customMessage saved.");
+          })
+          .catch(function (e) {
+            showStatus(false, String(e.message || e));
+          });
+      });
+
+      function populateBranchPickerFromApi(cb) {
+        api("/api/accounts/" + acc() + "/branches")
+          .then(function (data) {
+            var list = data.branches || [];
+            var sel = document.getElementById("branchPicker");
+            if (!sel) {
+              if (cb) cb(null, list.length);
+              return;
+            }
+            var prev = document.getElementById("branchId").value.trim();
+            sel.innerHTML = "";
+            var o0 = document.createElement("option");
+            o0.value = "";
+            o0.textContent = list.length ? "(select branch)" : "(no branches in Firestore)";
+            sel.appendChild(o0);
+            list.forEach(function (b) {
+              var bid = String(b.id != null ? b.id : "").trim();
+              if (!bid) return;
+              var o = document.createElement("option");
+              o.value = bid;
+              o.textContent = bid;
+              sel.appendChild(o);
+            });
+            var match = false;
+            for (var i = 0; i < list.length; i++) {
+              if (String(list[i].id) === prev) {
+                match = true;
+                break;
+              }
+            }
+            if (prev && !match) {
+              var ox = document.createElement("option");
+              ox.value = prev;
+              ox.textContent = prev + " (saved — not in list for this account)";
+              sel.appendChild(ox);
+              match = true;
+            }
+            if (prev && match) sel.value = prev;
+            else sel.value = "";
+            if (cb) cb(null, list.length);
+          })
+          .catch(function (e) {
+            if (cb) cb(e);
+            else showStatus(false, String(e.message || e));
+          });
+      }
+
+      document.getElementById("btnRefreshBranchesList").addEventListener("click", function () {
+        populateBranchPickerFromApi(function (err, n) {
+          if (err) {
+            showStatus(false, String(err.message || err));
+            return;
+          }
+          showStatus(true, "Loaded " + n + " branch(es) for account " + document.getElementById("accountId").value.trim() + ".");
+        });
+      });
+
+      document.getElementById("branchPicker").addEventListener("change", function () {
+        var v = String(this.value || "").trim();
+        if (!v) return;
+        document.getElementById("branchId").value = v;
+        saveCfg();
+        document.getElementById("btnLoadBranch").click();
+        document.getElementById("btnLoadScreens").click();
+        showStatus(true, "Active branch set to " + v + " — message and screens reloaded.");
+      });
+
+      var lastScreensList = [];
+
+      function syncScreenInList(sid, status, agent) {
+        var id = String(sid || "").trim();
+        if (!id) return;
+        for (var i = 0; i < lastScreensList.length; i++) {
+          if (String(lastScreensList[i].screenId != null ? lastScreensList[i].screenId : "").trim() === id) {
+            lastScreensList[i].status = status;
+            lastScreensList[i].agent = agent;
+            return;
+          }
+        }
+      }
+
+      function updateScreensStats(list) {
+        var totalEl = document.getElementById("screensStatTotal");
+        var activeEl = document.getElementById("screensStatActive");
+        if (!totalEl || !activeEl) return;
+        var n = (list || []).length;
+        var active = (list || []).filter(function (s) {
+          return String(s.status).toLowerCase() === "on";
+        }).length;
+        totalEl.textContent = String(n);
+        activeEl.textContent = String(active);
+      }
+
+      function updateScreensMasterPills(list) {
+        var openBtn = document.getElementById("btnScreensOpenAll");
+        var closeBtn = document.getElementById("btnScreensCloseAll");
+        if (!openBtn || !closeBtn) return;
+        openBtn.classList.remove("is-selected");
+        closeBtn.classList.remove("is-selected");
+        if (!list || !list.length) return;
+        var onCount = (list || []).filter(function (s) {
+          return String(s.status).toLowerCase() === "on";
+        }).length;
+        if (onCount === list.length) openBtn.classList.add("is-selected");
+        else if (onCount === 0) closeBtn.classList.add("is-selected");
+      }
+
+      function patchScreenById(sid, body) {
+        var id = String(sid || "").trim();
+        if (!id) return Promise.reject(new Error("Missing screenId"));
+        return api(
+          "/api/accounts/" + acc() + "/branches/" + br() + "/screens/" + encodeURIComponent(id),
+          { method: "PATCH", body: body }
+        );
+      }
+
+      function deleteScreenById(sid) {
+        var id = String(sid || "").trim();
+        if (!id) return Promise.reject(new Error("Missing screenId"));
+        return api(
+          "/api/accounts/" + acc() + "/branches/" + br() + "/screens/" + encodeURIComponent(id),
+          { method: "DELETE" }
+        );
+      }
+
+      function sortScreensByLogicalId(list) {
+        function tokenize(sid) {
+          var s = String(sid || "").trim();
+          if (!s) return [];
+          return s.split(/(\d+)/).map(function (part, idx) {
+            return idx % 2 === 1 ? parseInt(part, 10) : part.toLowerCase();
+          });
+        }
+        function cmpTokens(x, y) {
+          var len = Math.max(x.length, y.length);
+          for (var i = 0; i < len; i++) {
+            var a = x[i];
+            var b = y[i];
+            if (a === b) continue;
+            if (a === undefined) return -1;
+            if (b === undefined) return 1;
+            if (typeof a === "number" && typeof b === "number" && a !== b) return a - b;
+            if (typeof a === "number") return -1;
+            if (typeof b === "number") return 1;
+            if (a !== b) return String(a).localeCompare(String(b));
+          }
+          return 0;
+        }
+        return (list || []).slice().sort(function (a, b) {
+          var sa = String(a.screenId != null ? a.screenId : "").trim();
+          var sb = String(b.screenId != null ? b.screenId : "").trim();
+          if (!sa && !sb) return String(a.id || "").localeCompare(String(b.id || ""));
+          if (!sa) return 1;
+          if (!sb) return -1;
+          var c = cmpTokens(tokenize(sa), tokenize(sb));
+          if (c !== 0) return c;
+          return String(a.id || "").localeCompare(String(b.id || ""));
+        });
+      }
+
+      function renderScreens(list) {
+        lastScreensList = sortScreensByLogicalId(list || []);
+        var grid = document.getElementById("screensCards");
+        var emptyEl = document.getElementById("screensEmpty");
+        if (!grid) return;
+        updateScreensStats(lastScreensList);
+        updateScreensMasterPills(lastScreensList);
+        grid.innerHTML = "";
+        if (!lastScreensList.length) {
+          if (emptyEl) emptyEl.style.display = "block";
+          return;
+        }
+        if (emptyEl) emptyEl.style.display = "none";
+        lastScreensList.forEach(function (s) {
+          var sid = String(s.screenId != null ? s.screenId : "").trim();
+          if (!sid) return;
+          var docId = String(s.id || "");
+          var isOn = String(s.status).toLowerCase() === "on";
+          var agentVal = s.agent != null ? String(s.agent) : "";
+
+          var card = document.createElement("div");
+          card.className = "screen-duty-card";
+          card.setAttribute("data-screen-id", sid);
+          card.innerHTML =
+            '<div class="screen-duty-card__top">' +
+            '<span class="screen-duty-card__id">#' +
+            escapeHtml(sid) +
+            "</span>" +
+            '<button type="button" class="screen-duty-toggle" aria-pressed="' +
+            (isOn ? "true" : "false") +
+            '" aria-label="Toggle screen ' +
+            escapeHtml(sid) +
+            '"><span class="screen-duty-toggle__knob"></span></button>' +
+            "</div>" +
+            '<div class="screen-duty-card__agent-row">' +
+            '<span class="screen-duty-card__agent-icon" aria-hidden="true">&#128100;</span>' +
+            '<input type="text" class="screen-card-agent-input" maxlength="200" placeholder="STAFF NAME" />' +
+            "</div>" +
+            '<div class="screen-duty-card__status" data-role="status"></div>' +
+            (docId
+              ? '<div class="screen-duty-card__doc">doc: ' + escapeHtml(docId) + "</div>"
+              : "") +
+            '<div class="screen-duty-card__foot">' +
+            '<button type="button" class="screen-card-delete small secondary">Delete</button>' +
+            "</div>";
+
+          var inp = card.querySelector(".screen-card-agent-input");
+          inp.value = agentVal;
+
+          var statusEl = card.querySelector('[data-role="status"]');
+          function refreshStatus(on) {
+            statusEl.className =
+              "screen-duty-card__status " + (on ? "is-open" : "is-closed");
+            statusEl.innerHTML =
+              '<span aria-hidden="true">&#9604;</span><span>' + (on ? "OPEN" : "OFF") + "</span>";
+          }
+          refreshStatus(isOn);
+
+          var toggle = card.querySelector(".screen-duty-toggle");
+          toggle.addEventListener("click", function () {
+            var wasOn = toggle.getAttribute("aria-pressed") === "true";
+            var next = !wasOn;
+            toggle.setAttribute("aria-pressed", next ? "true" : "false");
+            refreshStatus(next);
+            var ag = inp.value.trim();
+            patchScreenById(sid, { status: next ? "on" : "off", agent: ag })
+              .then(function () {
+                syncScreenInList(sid, next ? "on" : "off", ag);
+                updateScreensStats(lastScreensList);
+                updateScreensMasterPills(lastScreensList);
+                showStatus(true, "Screen " + sid + " set to " + (next ? "on" : "off") + ".");
+              })
+              .catch(function (e) {
+                toggle.setAttribute("aria-pressed", wasOn ? "true" : "false");
+                refreshStatus(wasOn);
+                showStatus(false, String(e.message || e));
+              });
+          });
+
+          function saveAgentField() {
+            var ag = inp.value.trim();
+            var onNow = toggle.getAttribute("aria-pressed") === "true";
+            patchScreenById(sid, { status: onNow ? "on" : "off", agent: ag })
+              .then(function () {
+                syncScreenInList(sid, onNow ? "on" : "off", ag);
+                showStatus(true, "Screen " + sid + " agent saved.");
+              })
+              .catch(function (e) {
+                showStatus(false, String(e.message || e));
+              });
+          }
+          inp.addEventListener("blur", saveAgentField);
+          inp.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              inp.blur();
+            }
+          });
+
+          var delBtn = card.querySelector(".screen-card-delete");
+          delBtn.addEventListener("click", function () {
+            if (
+              !confirm(
+                "Delete screen #" +
+                  sid +
+                  " from this branch?\n\nThis removes the Firestore screen document."
+              )
+            ) {
+              return;
+            }
+            delBtn.disabled = true;
+            deleteScreenById(sid)
+              .then(function () {
+                showStatus(true, "Screen " + sid + " deleted.");
+                document.getElementById("btnLoadScreens").click();
+              })
+              .catch(function (e) {
+                delBtn.disabled = false;
+                showStatus(false, String(e.message || e));
+              });
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      document.getElementById("btnLoadScreens").addEventListener("click", function () {
+        api("/api/accounts/" + acc() + "/branches/" + br() + "/screens")
+          .then(function (data) {
+            renderScreens(data.screens || []);
+            showStatus(true, "Loaded " + (data.screens || []).length + " screen(s).");
+          })
+          .catch(function (e) {
+            showStatus(false, String(e.message || e));
+          });
+      });
+
+      document.getElementById("btnScreensOpenAll").addEventListener("click", function () {
+        if (!lastScreensList.length) {
+          showStatus(false, "Load screens first.");
+          return;
+        }
+        var btn = document.getElementById("btnScreensOpenAll");
+        if (btn) btn.disabled = true;
+        Promise.all(
+          lastScreensList.map(function (s) {
+            var sid = String(s.screenId != null ? s.screenId : "").trim();
+            if (!sid) return Promise.resolve();
+            var ag = s.agent != null ? String(s.agent) : "";
+            return patchScreenById(sid, { status: "on", agent: ag });
+          })
+        )
+          .then(function () {
+            showStatus(true, "All screens set to on.");
+            document.getElementById("btnLoadScreens").click();
+          })
+          .catch(function (e) {
+            showStatus(false, String(e.message || e));
+          })
+          .then(function () {
+            if (btn) btn.disabled = false;
+          });
+      });
+
+      document.getElementById("btnScreensCloseAll").addEventListener("click", function () {
+        if (!lastScreensList.length) {
+          showStatus(false, "Load screens first.");
+          return;
+        }
+        var btn = document.getElementById("btnScreensCloseAll");
+        if (btn) btn.disabled = true;
+        Promise.all(
+          lastScreensList.map(function (s) {
+            var sid = String(s.screenId != null ? s.screenId : "").trim();
+            if (!sid) return Promise.resolve();
+            var ag = s.agent != null ? String(s.agent) : "";
+            return patchScreenById(sid, { status: "off", agent: ag });
+          })
+        )
+          .then(function () {
+            showStatus(true, "All screens set to off.");
+            document.getElementById("btnLoadScreens").click();
+          })
+          .catch(function (e) {
+            showStatus(false, String(e.message || e));
+          })
+          .then(function () {
+            if (btn) btn.disabled = false;
+          });
+      });
+
+      document.getElementById("btnCreateScreen").addEventListener("click", function () {
+        var sid = document.getElementById("newScreenId").value.trim();
+        if (!sid) {
+          showStatus(false, "Enter new screenId");
+          return;
+        }
+        api("/api/accounts/" + acc() + "/branches/" + br() + "/screens", {
+          method: "POST",
+          body: {
+            screenId: sid,
+            status: document.getElementById("newStatus").value,
+            agent: document.getElementById("newAgent").value.trim(),
+          },
+        })
+          .then(function () {
+            showStatus(true, "Screen created.");
+            document.getElementById("btnLoadScreens").click();
+          })
+          .catch(function (e) {
+            showStatus(false, String(e.message || e));
+          });
+      });
+
+      function lastSeenToMs(ls) {
+        if (!ls) return 0;
+        if (typeof ls === "object") {
+          var s = ls._seconds != null ? ls._seconds : ls.seconds;
+          if (s != null && s !== "") {
+            var n = typeof s === "number" ? s : parseInt(String(s), 10);
+            if (!isNaN(n)) return n * 1000;
+          }
+        }
+        if (typeof ls === "string") {
+          var t = Date.parse(ls);
+          return isNaN(t) ? 0 : t;
+        }
+        return 0;
+      }
+
+      function formatSeenAge(ms) {
+        if (!ms) return "";
+        var sec = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+        if (sec < 60) return sec + "s ago";
+        var min = Math.floor(sec / 60);
+        if (min < 60) return min + "m ago";
+        var h = Math.floor(min / 60);
+        if (h < 48) return h + "h ago";
+        return Math.floor(h / 24) + "d ago";
+      }
+
+      function onlineWindowMs() {
+        var m = parseInt(document.getElementById("onlineMinutes").value, 10) || 15;
+        return Math.min(1440, Math.max(1, m)) * 60 * 1000;
+      }
+
+      function deviceIsOnline(d) {
+        var t = lastSeenToMs(d.lastSeenAt);
+        if (!t) return false;
+        return Date.now() - t <= onlineWindowMs();
+      }
+
+      var lastTelemetryDevices = [];
+      var telemetryFoldersList = [];
+      var telemetryFilterFolder = null;
+
+      function folderNameById(id) {
+        if (!id) return "—";
+        var fid = String(id).trim();
+        if (!fid) return "—";
+        for (var i = 0; i < telemetryFoldersList.length; i++) {
+          if (telemetryFoldersList[i].id === fid) {
+            var nm = telemetryFoldersList[i].name;
+            return nm != null ? String(nm) : fid;
+          }
+        }
+        return fid;
+      }
+
+      function fillFolderSelect(sel, currentFolderId) {
+        if (!sel) return;
+        var cur = currentFolderId != null ? String(currentFolderId).trim() : "";
+        sel.innerHTML = "";
+        var o0 = document.createElement("option");
+        o0.value = "";
+        o0.textContent = "Unassigned";
+        sel.appendChild(o0);
+        (telemetryFoldersList || []).forEach(function (f) {
+          var o = document.createElement("option");
+          o.value = f.id;
+          o.textContent = (f.name != null ? String(f.name) : f.id) || f.id;
+          sel.appendChild(o);
+        });
+        sel.value = "";
+        if (cur) {
+          var ok = false;
+          for (var j = 0; j < sel.options.length; j++) {
+            if (sel.options[j].value === cur) {
+              ok = true;
+              break;
+            }
+          }
+          if (ok) sel.value = cur;
+        }
+      }
+
+      function countDevicesInFolder(devices, folderKey) {
+        var list = devices || [];
+        if (folderKey === null) return list.length;
+        if (folderKey === "__none__") {
+          return list.filter(function (d) {
+            return !String(d.cmsFolderId || "").trim();
+          }).length;
+        }
+        return list.filter(function (d) {
+          return String(d.cmsFolderId || "").trim() === folderKey;
+        }).length;
+      }
+
+      function renderFolderSidebar() {
+        var ul = document.getElementById("folderFilterList");
+        if (!ul) return;
+        var devices = lastTelemetryDevices;
+        ul.innerHTML = "";
+
+        function chip(label, fid) {
+          var li = document.createElement("li");
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "secondary folder-filter-btn";
+          var cnt =
+            fid === null
+              ? devices.length
+              : fid === "__none__"
+                ? countDevicesInFolder(devices, "__none__")
+                : countDevicesInFolder(devices, fid);
+          if (
+            (fid === null && telemetryFilterFolder === null) ||
+            (fid !== null && telemetryFilterFolder === fid)
+          ) {
+            btn.classList.add("active");
+          }
+          btn.textContent = label + " (" + cnt + ")";
+          btn.addEventListener("click", function () {
+            telemetryFilterFolder = fid;
+            renderTelemetryDevices(lastTelemetryDevices);
+          });
+          li.appendChild(btn);
+          ul.appendChild(li);
+        }
+
+        chip("All", null);
+        chip("Unassigned", "__none__");
+
+        (telemetryFoldersList || []).forEach(function (f) {
+          var li = document.createElement("li");
+          li.className = "folder-manage-row";
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "secondary folder-filter-btn";
+          if (telemetryFilterFolder === f.id) btn.classList.add("active");
+          btn.textContent =
+            ((f.name != null ? String(f.name) : f.id) || f.id) +
+            " (" +
+            countDevicesInFolder(devices, f.id) +
+            ")";
+          btn.addEventListener("click", function () {
+            telemetryFilterFolder = f.id;
+            renderTelemetryDevices(lastTelemetryDevices);
+          });
+          var del = document.createElement("button");
+          del.type = "button";
+          del.className = "small secondary folder-del-btn";
+          del.innerHTML = "&times;";
+          del.setAttribute("aria-label", "Delete folder");
+          del.title = "Delete folder (devices become Unassigned)";
+          del.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var nm = (f.name != null ? String(f.name) : f.id) || f.id;
+            if (!confirm('Delete folder "' + nm + '"? Devices in it become Unassigned.')) return;
+            api(
+              "/api/accounts/" +
+                acc() +
+                "/branches/" +
+                br() +
+                "/telemetry-folders/" +
+                encodeURIComponent(f.id),
+              { method: "DELETE" }
+            )
+              .then(function () {
+                if (telemetryFilterFolder === f.id) telemetryFilterFolder = null;
+                showStatus(true, "Folder deleted.");
+                return fetchTelemetryAndFolders();
+              })
+              .catch(function (err) {
+                showStatus(false, String(err.message || err));
+              });
+          });
+          li.appendChild(btn);
+          li.appendChild(del);
+          ul.appendChild(li);
+        });
+      }
+
+      function fetchTelemetryAndFolders() {
+        return Promise.all([
+          api("/api/accounts/" + acc() + "/branches/" + br() + "/telemetry"),
+          api("/api/accounts/" + acc() + "/branches/" + br() + "/telemetry-folders"),
+        ]).then(function (pair) {
+          telemetryFoldersList = (pair[1].folders || []).slice();
+          renderTelemetryDevices(pair[0].devices || []);
+          populateBulkFolderSelect();
+        });
+      }
+
+      function populateBulkFolderSelect() {
+        var sel = document.getElementById("bulkMoveFolderSelect");
+        if (!sel) return;
+        var prev = sel.value;
+        fillFolderSelect(sel, prev);
+      }
+
+      function updateTelemetrySelectionUI() {
+        var n = document.querySelectorAll("#telemetryBody .telemetry-row-cb:checked").length;
+        var el = document.getElementById("telemetrySelectionCount");
+        if (el) el.textContent = n ? n + " selected" : "No selection";
+      }
+
+      function syncTelemetrySelectAllState() {
+        var head = document.getElementById("telemetrySelectAll");
+        var all = document.querySelectorAll("#telemetryBody .telemetry-row-cb");
+        if (!head) return;
+        if (!all.length) {
+          head.checked = false;
+          head.indeterminate = false;
+          return;
+        }
+        var checked = document.querySelectorAll("#telemetryBody .telemetry-row-cb:checked").length;
+        head.checked = checked === all.length;
+        head.indeterminate = checked > 0 && checked < all.length;
+      }
+
+      function postTelemetryScreenshotRequest(deviceCode, done) {
+        var dc = String(deviceCode || "").trim();
+        if (!dc) {
+          if (done) done(new Error("Missing deviceCode"));
+          return;
+        }
+        api(
+          "/api/accounts/" +
+            acc() +
+            "/branches/" +
+            br() +
+            "/telemetry/" +
+            encodeURIComponent(dc) +
+            "/screenshot-request",
+          { method: "POST" }
+        )
+          .then(function (data) {
+            if (done) done(null, data && data.token);
+          })
+          .catch(function (e) {
+            if (done) done(e);
+          });
+      }
+
+      function waitForScreenshotDelivered(deviceCode, token, done) {
+        var dc = String(deviceCode || "").trim();
+        if (!token) {
+          if (done) done(new Error("No token from server"));
+          return;
+        }
+        var tries = 0;
+        var max = 90;
+        var iv = setInterval(function () {
+          tries++;
+          if (tries > max) {
+            clearInterval(iv);
+            if (done) {
+              done(
+                new Error(
+                  "Timed out after ~3 minutes — device may be offline or not polling Firestore / backend."
+                )
+              );
+            }
+            return;
+          }
+          api(
+            "/api/accounts/" + acc() + "/branches/" + br() + "/telemetry/" + encodeURIComponent(dc)
+          )
+            .then(function (doc) {
+              if (doc && doc.screenshotLastDeliveredToken === token) {
+                clearInterval(iv);
+                if (done) {
+                  done(null, {
+                    url: doc.lastScreenshotUrl,
+                    error: doc.lastScreenshotError,
+                  });
+                }
+              }
+            })
+            .catch(function (_e) {
+              /* transient errors: keep polling until timeout */
+            });
+        }, 2000);
+      }
+
+      var shotModal = document.getElementById("shotModal");
+      var shotModalImg = document.getElementById("shotModalImg");
+
+      function openShotModal(url) {
+        if (!url) return;
+        shotModalImg.src = url;
+        shotModal.classList.add("open");
+      }
+
+      function closeShotModal() {
+        shotModal.classList.remove("open");
+        shotModalImg.removeAttribute("src");
+      }
+
+      document.getElementById("shotModalClose").addEventListener("click", closeShotModal);
+      shotModal.addEventListener("click", function (e) {
+        if (e.target === shotModal) closeShotModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        if (shotModal.classList.contains("open")) closeShotModal();
+        var devM = document.getElementById("deviceEditModal");
+        if (devM && devM.classList.contains("open")) closeDeviceEditModal();
+      });
+
+      var deviceEditModal = document.getElementById("deviceEditModal");
+
+      function openDeviceEditModal(d) {
+        document.getElementById("deviceEditCode").value =
+          String((d && (d.deviceCode || d.id)) || "").trim();
+        var a = d && d.cmsAssignedScreenId != null ? String(d.cmsAssignedScreenId).trim() : "";
+        document.getElementById("deviceEditAssign").value = a;
+        var lt =
+          d && d.cmsLayoutType != null ? String(d.cmsLayoutType).trim().toLowerCase() : "";
+        var ltEl = document.getElementById("deviceEditLayout");
+        var okLt = { normal: 1, ultrawide: 1, vertical: 1, split: 1 };
+        ltEl.value = okLt[lt] ? lt : "";
+        var tickEl = document.getElementById("deviceEditTicker");
+        if (d && d.cmsWaitingTickerVisible === true) tickEl.value = "show";
+        else if (d && d.cmsWaitingTickerVisible === false) tickEl.value = "hide";
+        else tickEl.value = "";
+        document.getElementById("deviceEditNotes").value =
+          d && d.cmsNotes != null ? String(d.cmsNotes) : "";
+        document.getElementById("deviceEditDisplayName").value =
+          d && d.cmsDisplayName != null ? String(d.cmsDisplayName).trim() : "";
+        fillFolderSelect(
+          document.getElementById("deviceEditFolder"),
+          d && d.cmsFolderId != null ? String(d.cmsFolderId).trim() : ""
+        );
+        deviceEditModal.classList.add("open");
+      }
+
+      function closeDeviceEditModal() {
+        deviceEditModal.classList.remove("open");
+      }
+
+      deviceEditModal.addEventListener("click", function (e) {
+        if (e.target === deviceEditModal) closeDeviceEditModal();
+      });
+
+      document.getElementById("deviceEditCancel").addEventListener("click", closeDeviceEditModal);
+
+      document.getElementById("deviceEditSave").addEventListener("click", function () {
+        var dc = document.getElementById("deviceEditCode").value.trim();
+        if (!dc) {
+          showStatus(false, "Missing deviceCode");
+          return;
+        }
+        var assign = document.getElementById("deviceEditAssign").value.trim();
+        var notes = document.getElementById("deviceEditNotes").value;
+        var disp = document.getElementById("deviceEditDisplayName").value.trim();
+        var layout = document.getElementById("deviceEditLayout").value.trim().toLowerCase();
+        var tick = document.getElementById("deviceEditTicker").value;
+        var body = { cmsNotes: notes, cmsDisplayName: disp };
+        if (assign === "") body.cmsAssignedScreenId = "";
+        else body.cmsAssignedScreenId = assign;
+        body.cmsLayoutType = layout;
+        if (tick === "show") body.cmsWaitingTickerVisible = true;
+        else if (tick === "hide") body.cmsWaitingTickerVisible = false;
+        else body.cmsWaitingTickerVisible = null;
+        var folderSel = document.getElementById("deviceEditFolder");
+        if (folderSel) {
+          body.cmsFolderId = folderSel.value === "" ? "" : folderSel.value;
+        }
+        api(
+          "/api/accounts/" +
+            acc() +
+            "/branches/" +
+            br() +
+            "/telemetry/" +
+            encodeURIComponent(dc),
+          { method: "PATCH", body: body }
+        )
+          .then(function () {
+            showStatus(true, "Device " + dc + " saved.");
+            closeDeviceEditModal();
+            fetchTelemetryAndFolders().catch(function (_e) { });
+          })
+          .catch(function (e) {
+            showStatus(false, String(e.message || e));
+          });
+      });
+
+      function renderTelemetryDevices(devices) {
+        lastTelemetryDevices = devices || [];
+        renderFolderSidebar();
+        var filtered = (lastTelemetryDevices || []).filter(function (d) {
+          if (telemetryFilterFolder === null) return true;
+          var fid = String(d.cmsFolderId || "").trim();
+          if (telemetryFilterFolder === "__none__") return !fid;
+          return fid === telemetryFilterFolder;
+        });
+        var tb = document.getElementById("telemetryBody");
+        tb.innerHTML = "";
+        var winMin = Math.round(onlineWindowMs() / 60000);
+        var elLabel = document.getElementById("onlineWindowLabel");
+        if (elLabel) elLabel.textContent = String(winMin);
+        filtered.forEach(function (d) {
+          var tr = document.createElement("tr");
+          var ls = d.lastSeenAt;
+          var lsStr = "";
+          var lsMs = lastSeenToMs(ls);
+          if (lsMs) {
+            lsStr = new Date(lsMs).toLocaleString();
+          } else if (typeof ls === "string") {
+            lsStr = ls;
+          }
+          var sid = String(d.screenId != null ? d.screenId : "").trim();
+          var dc = String(d.deviceCode != null ? d.deviceCode : d.id || "").trim();
+          var cmsAssign =
+            d.cmsAssignedScreenId != null ? String(d.cmsAssignedScreenId).trim() : "";
+          var cmsLt =
+            d.cmsLayoutType != null ? String(d.cmsLayoutType).trim().toLowerCase() : "";
+          var cmsTick =
+            d.cmsWaitingTickerVisible === true
+              ? "on"
+              : d.cmsWaitingTickerVisible === false
+                ? "off"
+                : "";
+          var cmsNotes = d.cmsNotes != null ? String(d.cmsNotes) : "";
+          var online = deviceIsOnline(d);
+          var shotUrl = (d.lastScreenshotUrl && String(d.lastScreenshotUrl).trim()) || "";
+          var shotErr = d.lastScreenshotError ? String(d.lastScreenshotError) : "";
+          var cmsFolderId = d.cmsFolderId != null ? String(d.cmsFolderId).trim() : "";
+          var folderDisp = cmsFolderId ? folderNameById(cmsFolderId) : "Unassigned";
+          var removableAttr = !online && dc ? "1" : "0";
+          var cmsDisplayName =
+            d.cmsDisplayName != null ? String(d.cmsDisplayName).trim() : "";
+          var selectLabel = cmsDisplayName ? cmsDisplayName + " (" + dc + ")" : dc;
+
+          tr.innerHTML =
+            '<td class="telemetry-col-cb"><input type="checkbox" class="telemetry-row-cb" data-device-code="' +
+            escapeHtml(dc) +
+            '" data-removable="' +
+            removableAttr +
+            '" aria-label="Select device ' +
+            escapeHtml(selectLabel) +
+            '" /></td>' +
+            '<td class="telemetry-col-name" title="' +
+            (cmsDisplayName ? escapeHtml(cmsDisplayName) : "") +
+            '">' +
+            (cmsDisplayName
+              ? escapeHtml(cmsDisplayName)
+              : '<span class="hint">—</span>') +
+            "</td>" +
+            '<td class="mono">' +
+            escapeHtml(dc) +
+            "</td>" +
+            '<td class="mono">' +
+            escapeHtml(sid) +
+            "</td>" +
+            "<td" +
+            (cmsNotes ? ' title="' + escapeHtml(cmsNotes.slice(0, 400)) + '"' : "") +
+            ">" +
+            (cmsAssign || cmsLt || cmsTick
+              ? '<span class="mono">' +
+                (cmsAssign ? escapeHtml(cmsAssign) : "—") +
+                "</span>" +
+                (cmsLt
+                  ? '<div class="hint" style="font-size:0.72rem;margin-top:2px">layout: ' +
+                    escapeHtml(cmsLt) +
+                    "</div>"
+                  : "") +
+                (cmsTick
+                  ? '<div class="hint" style="font-size:0.72rem;margin-top:2px">ticker: ' +
+                    escapeHtml(cmsTick) +
+                    "</div>"
+                  : "")
+              : '<span class="hint">—</span>') +
+            "</td>" +
+            "<td>" +
+            (online
+              ? '<span class="pill on">online</span>'
+              : '<span class="pill off">stale</span>') +
+            "</td>" +
+            "<td>" +
+            escapeHtml(d.appVersion || "") +
+            "</td>" +
+            "<td>" +
+            escapeHtml(d.screenStatus || "") +
+            "</td>" +
+            "<td>" +
+            escapeHtml(lsStr) +
+            (lsMs
+              ? '<div class="hint" style="font-size:0.75rem;margin-top:4px">' +
+                escapeHtml(formatSeenAge(lsMs)) +
+                "</div>"
+              : "") +
+            "</td>" +
+            '<td class="folder-display-cell">' +
+            (cmsFolderId
+              ? '<span class="mono">' + escapeHtml(folderDisp) + "</span>"
+              : '<span class="hint">Unassigned</span>') +
+            "</td>" +
+            "<td></td>";
+          var cell = tr.querySelector("td:last-child");
+
+          cell.style.verticalAlign = "middle";
+
+          if (shotUrl) {
+            var img = document.createElement("img");
+            img.className = "thumb-shot";
+            img.src = shotUrl;
+            img.alt = "Last screenshot";
+            img.title = "Click to enlarge";
+            img.addEventListener("click", function () {
+              openShotModal(shotUrl);
+            });
+            cell.appendChild(img);
+          } else {
+            var ph = document.createElement("span");
+            ph.className = "hint";
+            ph.textContent = shotErr ? "Error (capture again)" : "—";
+            if (shotErr) ph.title = shotErr;
+            cell.appendChild(ph);
+          }
+
+          var btnRow = document.createElement("div");
+          btnRow.style.marginTop = "0.35rem";
+
+          var btnEdit = document.createElement("button");
+          btnEdit.type = "button";
+          btnEdit.className = "small secondary";
+          btnEdit.textContent = "Edit";
+          btnEdit.title = "Edit display name, CMS screen, folder, notes";
+          btnEdit.disabled = !dc;
+          btnEdit.addEventListener("click", function () {
+            openDeviceEditModal(d);
+          });
+          btnRow.appendChild(btnEdit);
+          btnRow.appendChild(document.createTextNode(" "));
+
+          var btnView = document.createElement("button");
+          btnView.type = "button";
+          btnView.className = "small secondary";
+          btnView.textContent = "View";
+          btnView.disabled = !shotUrl;
+          btnView.title = shotUrl ? "Open full image" : "No screenshot yet";
+          btnView.addEventListener("click", function () {
+            if (shotUrl) openShotModal(shotUrl);
+          });
+
+          var btnCap = document.createElement("button");
+          btnCap.type = "button";
+          btnCap.className = "small";
+          btnCap.textContent = "Capture";
+          btnCap.title = dc
+            ? "Request a new capture from this device"
+            : "Missing deviceCode on row";
+          btnCap.disabled = !dc;
+          btnCap.addEventListener("click", function () {
+            var prev = btnCap.textContent;
+            btnCap.disabled = true;
+            btnView.disabled = true;
+            btnCap.textContent = "Waiting…";
+            postTelemetryScreenshotRequest(dc, function (err, token) {
+              if (err) {
+                btnCap.disabled = false;
+                btnCap.textContent = prev;
+                btnView.disabled = !shotUrl;
+                showStatus(false, String(err.message || err));
+                return;
+              }
+              waitForScreenshotDelivered(dc, token, function (err2, result) {
+                btnCap.disabled = false;
+                btnCap.textContent = prev;
+                btnView.disabled = !shotUrl;
+                if (err2) {
+                  showStatus(false, String(err2.message || err2));
+                  return;
+                }
+                if (result && result.error) {
+                  showStatus(false, "Device reported: " + result.error);
+                } else {
+                  showStatus(true, "Screenshot updated for " + dc + ".");
+                }
+                fetchTelemetryAndFolders().catch(function (_e) { });
+              });
+            });
+          });
+
+          btnRow.appendChild(btnView);
+          btnRow.appendChild(document.createTextNode(" "));
+          btnRow.appendChild(btnCap);
+
+          cell.appendChild(btnRow);
+
+          tb.appendChild(tr);
+        });
+        syncTelemetrySelectAllState();
+        updateTelemetrySelectionUI();
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      document.getElementById("btnLoadTelemetry").addEventListener("click", function () {
+        fetchTelemetryAndFolders()
+          .then(function () {
+            var n = (lastTelemetryDevices || []).length;
+            var nf = (telemetryFoldersList || []).length;
+            showStatus(true, "Loaded " + n + " device(s), " + nf + " folder(s).");
+          })
+          .catch(function (e) {
+            showStatus(false, String(e.message || e));
+          });
+      });
+
+      document.getElementById("btnCreateFolder").addEventListener("click", function () {
+        var name = document.getElementById("newFolderName").value.trim();
+        if (!name) {
+          showStatus(false, "Enter a folder name");
+          return;
+        }
+        api("/api/accounts/" + acc() + "/branches/" + br() + "/telemetry-folders", {
+          method: "POST",
+          body: { name: name },
+        })
+          .then(function () {
+            document.getElementById("newFolderName").value = "";
+            showStatus(true, "Folder created.");
+            return fetchTelemetryAndFolders();
+          })
+          .then(function () {
+            var n = (lastTelemetryDevices || []).length;
+            var nf = (telemetryFoldersList || []).length;
+            showStatus(true, "Loaded " + n + " device(s), " + nf + " folder(s).");
+          })
+          .catch(function (e) {
+            showStatus(false, String(e.message || e));
+          });
+      });
+
+      (function wireTelemetryBulkUi() {
+        var selAll = document.getElementById("telemetrySelectAll");
+        if (selAll) {
+          selAll.addEventListener("change", function () {
+            var on = selAll.checked;
+            document.querySelectorAll("#telemetryBody .telemetry-row-cb").forEach(function (cb) {
+              cb.checked = on;
+            });
+            selAll.indeterminate = false;
+            updateTelemetrySelectionUI();
+          });
+        }
+        var tb = document.getElementById("telemetryBody");
+        if (tb) {
+          tb.addEventListener("change", function (e) {
+            var t = e.target;
+            if (t && t.classList && t.classList.contains("telemetry-row-cb")) {
+              syncTelemetrySelectAllState();
+              updateTelemetrySelectionUI();
+            }
+          });
+        }
+        var btnBulkMove = document.getElementById("btnBulkMoveFolder");
+        if (btnBulkMove) {
+          btnBulkMove.addEventListener("click", function () {
+            var picks = document.querySelectorAll("#telemetryBody .telemetry-row-cb:checked");
+            var folderSel = document.getElementById("bulkMoveFolderSelect");
+            if (!folderSel) return;
+            if (!picks.length) {
+              showStatus(false, "Select at least one device.");
+              return;
+            }
+            var body = { cmsFolderId: folderSel.value === "" ? "" : folderSel.value };
+            var codes = [];
+            for (var i = 0; i < picks.length; i++) {
+              var dc = (picks[i].getAttribute("data-device-code") || "").trim();
+              if (dc) codes.push(dc);
+            }
+            if (!codes.length) {
+              showStatus(false, "No device codes on selected rows.");
+              return;
+            }
+            Promise.all(
+              codes.map(function (dc) {
+                return api(
+                  "/api/accounts/" +
+                    acc() +
+                    "/branches/" +
+                    br() +
+                    "/telemetry/" +
+                    encodeURIComponent(dc),
+                  { method: "PATCH", body: body }
+                );
+              })
+            )
+              .then(function () {
+                showStatus(true, "Updated folder for " + codes.length + " device(s).");
+                return fetchTelemetryAndFolders();
+              })
+              .catch(function (e) {
+                showStatus(false, String(e.message || e));
+              });
+          });
+        }
+        var btnBulkRm = document.getElementById("btnBulkRemove");
+        if (btnBulkRm) {
+          btnBulkRm.addEventListener("click", function () {
+            var picks = document.querySelectorAll("#telemetryBody .telemetry-row-cb:checked");
+            var stale = [];
+            var online = [];
+            for (var i = 0; i < picks.length; i++) {
+              var cb = picks[i];
+              var dc = (cb.getAttribute("data-device-code") || "").trim();
+              if (!dc) continue;
+              if (cb.getAttribute("data-removable") === "1") stale.push(dc);
+              else online.push(dc);
+            }
+            if (!stale.length) {
+              showStatus(
+                false,
+                online.length
+                  ? "Selected devices are online; only stale (offline) devices can be removed."
+                  : "Select at least one stale device."
+              );
+              return;
+            }
+            var winMin = Math.round(onlineWindowMs() / 60000);
+            var msg =
+              "Remove telemetry for " +
+              stale.length +
+              " device(s)?\n\nThis deletes the Firestore rows for stale devices only (outside the last " +
+              winMin +
+              " min).";
+            if (online.length) msg += "\n\nSkipping " + online.length + " online device(s).";
+            if (!confirm(msg)) return;
+            btnBulkRm.disabled = true;
+            var seq = Promise.resolve();
+            stale.forEach(function (dc) {
+              seq = seq.then(function () {
+                return api(
+                  "/api/accounts/" +
+                    acc() +
+                    "/branches/" +
+                    br() +
+                    "/telemetry/" +
+                    encodeURIComponent(dc) +
+                    "?windowMinutes=" +
+                    encodeURIComponent(String(winMin)),
+                  { method: "DELETE" }
+                );
+              });
+            });
+            seq
+              .then(function () {
+                showStatus(true, "Removed " + stale.length + " device(s).");
+                return fetchTelemetryAndFolders();
+              })
+              .catch(function (e) {
+                showStatus(false, String(e.message || e));
+              })
+              .then(function () {
+                btnBulkRm.disabled = false;
+              });
+          });
+        }
+      })();
+
+      function initCmsThemeToggle() {
+        var btn = document.getElementById("cmsThemeToggle");
+        if (!btn) return;
+        function syncIcon() {
+          var t = document.documentElement.getAttribute("data-cms-theme") || "light";
+          btn.textContent = t === "dark" ? "☀️" : "🌙";
+          btn.setAttribute(
+            "aria-label",
+            t === "dark" ? "Switch to light mode" : "Switch to dark mode"
+          );
+        }
+        syncIcon();
+        btn.addEventListener("click", function () {
+          var cur = document.documentElement.getAttribute("data-cms-theme") || "light";
+          var next = cur === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-cms-theme", next);
+          try {
+            localStorage.setItem("cmsTheme", next);
+          } catch (_e) { }
+          syncIcon();
+        });
+      }
+
+      function initCmsShellNav() {
+        var app = document.getElementById("cmsApp");
+        var toggle = document.getElementById("cmsSidebarToggle");
+        var backdrop = document.getElementById("cmsSidebarBackdrop");
+
+        function normalizeCmsPageId(raw) {
+          var s = String(raw || "")
+            .replace(/^#\/?/, "")
+            .split("/")[0]
+            .trim();
+          if (s === "telemetry") return "devices";
+          return s;
+        }
+
+        function allPages() {
+          return document.querySelectorAll(".cms-page");
+        }
+
+        function allNav() {
+          return document.querySelectorAll("[data-cms-page]");
+        }
+
+        function showPage(id) {
+          var norm = normalizeCmsPageId(id) || "overview";
+          if (!norm) norm = "overview";
+          if (!document.getElementById("cms-page-" + norm)) norm = "overview";
+          allPages().forEach(function (p) {
+            p.classList.toggle("active", p.id === "cms-page-" + norm);
+          });
+          allNav().forEach(function (el) {
+            var on = el.getAttribute("data-cms-page") === norm;
+            el.classList.toggle("active", on);
+            if (on) el.setAttribute("aria-current", "page");
+            else el.removeAttribute("aria-current");
+          });
+          try {
+            localStorage.setItem("cmsActivePage", norm);
+          } catch (_e) { }
+          if (history.replaceState) {
+            var next = "#/" + norm;
+            if (location.hash !== next) history.replaceState(null, "", next);
+          }
+          if (app) {
+            app.classList.toggle("cms-on-devices", norm === "devices");
+            app.classList.remove("sidebar-open");
+          }
+          if (toggle) toggle.setAttribute("aria-expanded", "false");
+          if (norm === "branch") {
+            populateBranchPickerFromApi(function (err) {
+              if (err) {
+                showStatus(false, String(err.message || err));
+              }
+            });
+          }
+          if (norm === "screens") {
+            try {
+              document.getElementById("btnLoadScreens").click();
+            } catch (_e) { }
+          }
+        }
+
+        allNav().forEach(function (el) {
+          el.addEventListener("click", function (e) {
+            e.preventDefault();
+            showPage(el.getAttribute("data-cms-page"));
+          });
+        });
+
+        window.addEventListener("hashchange", function () {
+          var h = normalizeCmsPageId(location.hash);
+          if (h && document.getElementById("cms-page-" + h)) showPage(h);
+        });
+
+        if (toggle && app) {
+          toggle.addEventListener("click", function () {
+            var open = !app.classList.contains("sidebar-open");
+            app.classList.toggle("sidebar-open", open);
+            toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+        }
+
+        if (backdrop && app) {
+          backdrop.addEventListener("click", function () {
+            app.classList.remove("sidebar-open");
+            if (toggle) toggle.setAttribute("aria-expanded", "false");
+          });
+        }
+
+        var initial = normalizeCmsPageId(location.hash);
+        if (!initial) {
+          try {
+            initial = normalizeCmsPageId(localStorage.getItem("cmsActivePage") || "");
+          } catch (_e) {
+            initial = "";
+          }
+        }
+        showPage(initial || "overview");
+      }
+
+      initCmsThemeToggle();
+      initCmsShellNav();
+      applyCfg();
+    })();
+  </script>
+</body>
+
+</html>

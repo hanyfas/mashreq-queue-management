@@ -1,0 +1,16 @@
+node_modules/
+scripts/.embedded-key.local
+.DS_Store
+*.log
+android/
+ios/
+.capacitor/
+dist/
+build/
+
+# Release artifacts and local backups (do not commit binaries)
+*.apk
+backup/
+diff_output.txt
+.firebase/
+

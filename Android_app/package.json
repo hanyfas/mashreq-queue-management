@@ -1,0 +1,37 @@
+{
+  "name": "mashreq-queue-android",
+  "version": "1.0.0",
+  "description": "Mashreq Bank Queue Management System - Android App",
+  "main": "index.html",
+  "scripts": {
+    "build": "cp index.html www/ && cp cms.html www/ 2>/dev/null || true && cp qrcode.min.js www/ 2>/dev/null || true && npm run sync",
+    "inject:embedded": "node scripts/inject-embedded-defaults.js",
+    "apk:debug": "npm run inject:embedded && cp index.html www/index.html && cp qrcode.min.js www/ 2>/dev/null || true && npx cap sync android && cd android && ./gradlew assembleDebug",
+    "sync": "npx cap sync",
+    "open:android": "npx cap open android",
+    "android": "npm run build && npx cap open android",
+    "deploy:hosting": "npm run inject:embedded && cp index.html www/ 2>/dev/null || true; cp cms.html www/ 2>/dev/null || true; firebase deploy --only hosting",
+    "deploy:screenApi": "firebase deploy --only functions:screenApi",
+    "deploy:hosting+api": "npm run inject:embedded && cp index.html www/ 2>/dev/null || true; cp cms.html www/ 2>/dev/null || true; firebase deploy --only hosting,functions:screenApi",
+    "copy-html": "cp index.html www/"
+  },
+  "keywords": [
+    "queue",
+    "management",
+    "android",
+    "capacitor"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/android": "^5.5.1",
+    "@capacitor/app": "^5.0.6",
+    "@capacitor/core": "^5.5.1",
+    "@capacitor/splash-screen": "^5.0.6",
+    "@capacitor/status-bar": "^5.0.6"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^5.5.1",
+    "typescript": "^5.9.3"
+  }
+}

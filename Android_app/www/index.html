@@ -9,6 +9,11 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
   <title>Mashreq Bank Queue Management System</title>
 
+  <!-- screenApi defaults: key in Base64 field h (not plaintext). Set scripts/.embedded-key.local or SCREEN_API_KEY, then: npm run inject:embedded -->
+  <script>
+    window.__EMBEDDED_SCREEN_DEFAULTS__ = {"url":"https://studio-4604355629-9a458.web.app","h":"QUl6YVN5RHpPV2kxV0hkMTBGNU5qbWpvc3BxS3RWcUV4OHYtcnVz"};
+  </script>
+
   <!-- Polyfills for Android 9 WebView compatibility -->
   <script>
     // Global error handler to catch and display JavaScript errors
@@ -175,7 +180,7 @@
       bottom: 0;
       background: none;
       pointer-events: none;
-      animation: backgroundShift 20s ease-in-out infinite;
+      animation: none;
     }
 
     @keyframes backgroundShift {
@@ -303,7 +308,7 @@
       font-family: "Inter", sans-serif;
       letter-spacing: 2px;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-      animation: timeGlow 2s ease-in-out infinite alternate;
+      animation: none;
     }
 
     @keyframes timeGlow {
@@ -376,6 +381,100 @@
 
     .close-settings:hover {
       opacity: 0.7;
+    }
+
+    /* Device ID + QR (key 9) — compact card, centered with safe margins */
+    .device-id-modal {
+      display: none;
+      position: fixed;
+      z-index: 20000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: clamp(18px, 4.5vmin, 48px);
+      box-sizing: border-box;
+    }
+
+    .device-id-modal.open {
+      display: flex;
+    }
+
+    .device-id-modal-inner {
+      position: relative;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.28);
+      width: 100%;
+      max-width: min(300px, calc(100vw - 2 * clamp(18px, 4.5vmin, 48px)));
+      max-height: min(520px, calc(100vh - 2 * clamp(18px, 4.5vmin, 48px)));
+      margin: auto;
+      padding: clamp(0.75rem, 2.2vmin, 1.15rem) clamp(0.9rem, 2.8vmin, 1.25rem);
+      text-align: center;
+      border: 2px solid rgba(255, 107, 53, 0.35);
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+
+    .device-id-modal-close {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      border: none;
+      background: transparent;
+      font-size: 1.65rem;
+      line-height: 1;
+      cursor: pointer;
+      color: #666;
+      padding: 4px 8px;
+    }
+
+    .device-id-modal-close:hover {
+      color: #ff5e00;
+    }
+
+    .device-id-modal-title {
+      font-size: clamp(0.95rem, 2.4vmin, 1.2rem);
+      font-weight: 800;
+      color: #ff5e00;
+      margin: 0 1.75rem 0.4rem 0;
+    }
+
+    .device-id-modal-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: clamp(1rem, 3.6vmin, 1.45rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #1a1a1a;
+      word-break: break-all;
+      line-height: 1.2;
+      margin: 0.25rem 0 0.65rem;
+    }
+
+    .device-id-modal-qr {
+      display: inline-block;
+      padding: clamp(6px, 1.5vmin, 10px);
+      background: #fff;
+      border-radius: 12px;
+      margin: 0 auto 0.55rem;
+    }
+
+    .device-id-modal-qr img,
+    .device-id-modal-qr canvas {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .device-id-modal-hint {
+      margin: 0;
+      font-size: clamp(0.68rem, 1.65vmin, 0.82rem);
+      color: #555;
+      line-height: 1.35;
     }
 
     .settings-body {
@@ -990,7 +1089,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      backdrop-filter: blur(20px);
+      backdrop-filter: none;
       border: 1px solid rgba(255, 255, 255, 0.2);
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
       position: relative;
@@ -1015,7 +1114,7 @@
           transparent 0deg,
           rgba(255, 255, 255, 0.1) 45deg,
           transparent 90deg);
-      animation: rotate 15s linear infinite;
+      animation: none;
     }
 
     .counter-content {
@@ -1031,7 +1130,7 @@
       margin-bottom: 20px;
       text-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
       letter-spacing: 3px;
-      animation: labelPulse 3s ease-in-out infinite;
+      animation: none;
     }
 
     @keyframes labelPulse {
@@ -1052,7 +1151,7 @@
       color: #ff5e00;
       text-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
       line-height: 0.7;
-      animation: numberGlow 2s ease-in-out infinite alternate;
+      animation: none;
       cursor: pointer;
       user-select: none;
       transition: all 0.3s ease;
@@ -1136,7 +1235,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      backdrop-filter: blur(20px);
+      backdrop-filter: none;
       border: 1px solid rgba(255, 255, 255, 0.2);
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
       position: relative;
@@ -1164,7 +1263,7 @@
       height: 24px;
       background: #00ff88;
       border-radius: 50%;
-      animation: pulse-dot 2s ease-in-out infinite;
+      animation: none;
       box-shadow: 0 0 20px rgba(0, 255, 136, 0.6);
       border: 2px solid rgba(255, 255, 255, 0.3);
     }
@@ -1200,7 +1299,7 @@
       font-weight: 700;
       letter-spacing: 2px;
       text-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-      animation: labelFloat 4s ease-in-out infinite;
+      animation: none;
     }
 
     @keyframes labelFloat {
@@ -1220,12 +1319,12 @@
       font-weight: 900;
       color: #ff5e00;
       text-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-      animation: ticket-pulse 3s ease-in-out infinite;
+      animation: none;
       padding: 30px 50px;
       background: rgba(255, 94, 0, 0.1);
       border-radius: 25px;
       border: 1px solid rgba(255, 94, 0, 0.2);
-      backdrop-filter: blur(10px);
+      backdrop-filter: none;
       transition: all 0.3s ease;
     }
 
@@ -1326,7 +1425,7 @@
       height: 20vh;
       background: rgba(255, 255, 255, 0.95);
       border-radius: 30px;
-      backdrop-filter: blur(20px);
+      backdrop-filter: none;
       border: 1px solid rgba(255, 255, 255, 0.2);
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
       overflow: hidden;
@@ -1765,7 +1864,7 @@
       background: rgba(255, 255, 255, 0.9);
       padding: 12px 20px;
       border-radius: 25px;
-      backdrop-filter: blur(15px);
+      backdrop-filter: none;
       border: 1px solid rgba(255, 94, 0, 0.2);
       text-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
@@ -1873,6 +1972,7 @@
       }
     }
   </style>
+  <script src="qrcode.min.js"></script>
 </head>
 
 <body>
@@ -1880,7 +1980,7 @@
   <div class="demo-mode-badge" id="demoModeBadge">⚠ DEMO MODE</div>
 
   <div class="header">
-    <div class="version-badge">v1.07</div>
+    <div class="version-badge">v3.10</div>
     <div class="logo">
       <img src="Neo-logo-wide-en.svg" alt="Mashreq NEO" class="logo-img" />
     </div>
@@ -1900,7 +2000,7 @@
       <div class="settings-header">
         <div style="display: flex; flex-direction: column; gap: 4px;">
           <h2>Queue System Settings</h2>
-          <span id="appVersionDisplay" style="font-size: 0.75rem; opacity: 0.9; font-weight: 400;">Version 1.08</span>
+          <span id="appVersionDisplay" style="font-size: 0.75rem; opacity: 0.9; font-weight: 400;">Version 3.10</span>
         </div>
         <span class="close-settings">&times;</span>
       </div>
@@ -1960,19 +2060,41 @@
               Copy
             </button>
           </div>
-          <small>Unique device identifier used to register and identify this screen in Firebase.</small>
+          <small>Unique device identifier used to track online status in Firebase. Share this code to link with device
+            MAC address.</small>
         </div>
         <div class="setting-group">
-          <label for="screenName">Screen Name:</label>
-          <div style="display: flex; gap: 8px; align-items: center;">
-            <input type="text" id="screenName" placeholder="Enter screen name (e.g., Counter 1, Main Display)"
-              style="flex: 1;" />
-            <span id="screenRegistrationStatus"
-              style="font-size: 0.75rem; padding: 4px 8px; border-radius: 4px; background: #e0e0e0; color: #666;">
-              Not Registered
-            </span>
+          <label for="screenControlApiUrl">Screen backend URL (optional):</label>
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <input type="url" id="screenControlApiUrl" placeholder="Leave blank = same host as Update check URL"
+              style="flex: 1; min-width: 180px;" />
+            <button type="button" id="screenControlFillHostBtn"
+              style="padding: 8px 12px; background: #eee; color: #333; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; font-size: 0.85rem; white-space: nowrap;">
+              Fill from update URL
+            </button>
           </div>
-          <small>Friendly name for this screen. Used for identification in the admin dashboard.</small>
+          <small>Firebase: leave blank to call <code>/api/…</code> on the same origin as your hosted app (see
+            <code>firebase.json</code> Hosting rewrite). Override only for a different API host.</small>
+        </div>
+        <div class="setting-group">
+          <label for="screenControlApiKey">Screen backend API key (optional):</label>
+          <input type="password" id="screenControlApiKey" placeholder="Same value as Functions secret SCREEN_API_KEY"
+            autocomplete="off" />
+          <small>Paste the API key from your Firebase Extension setup (or from <code>firebase functions:secrets:set
+              SCREEN_API_KEY</code>). Must match the secret on the <code>screenApi</code> Cloud Function.</small>
+        </div>
+        <div class="setting-group">
+          <label>CMS (branch &amp; screens)</label>
+          <p style="margin: 0.35rem 0 0; font-size: 0.9rem;">
+            <a href="cms.html" target="_blank" rel="noopener noreferrer">Open CMS admin</a> — staff UI for messages,
+            screen on/off, agents, screenshots, telemetry (same API key).
+          </p>
+        </div>
+        <div class="setting-group">
+          <label for="screenBackendHeartbeatSeconds">Backend heartbeat interval (seconds):</label>
+          <input type="number" id="screenBackendHeartbeatSeconds" value="120" min="30" max="3600" />
+          <small>How often this device reports online status (device code, screen ID, app version) to the
+            backend.</small>
         </div>
 
         <!-- API Settings Container (Collapsible) -->
@@ -2023,7 +2145,8 @@
             </div>
             <div class="setting-group" id="customProxyGroup" style="display: none">
               <label for="customProxyUrl">Custom Proxy URL:</label>
-              <input type="text" id="customProxyUrl" placeholder="https://your-proxy.com/api/" />
+              <input type="text" id="customProxyUrl"
+                placeholder="https://region-project.cloudfunctions.net/subscribeProxy" />
             </div>
             <div class="setting-group">
               <label>API URL Preview:</label>
@@ -2069,46 +2192,15 @@
     </div>
   </div>
 
-  <!-- Device Registration Modal -->
-  <div id="registrationModal" class="settings-modal" style="display: none;">
-    <div class="settings-content" style="max-width: 500px; text-align: center;">
-      <div class="settings-header" style="justify-content: center; border-bottom: 2px solid #ff6b35;">
-        <h2 style="margin: 0;">Device Registration</h2>
-      </div>
-      <div class="settings-body" style="padding: 30px;">
-        <div style="margin-bottom: 25px;">
-          <div style="font-size: 1rem; color: #666; margin-bottom: 10px;">Device Code</div>
-          <div id="regDeviceCode"
-            style="font-size: 2rem; font-family: 'Courier New', monospace; font-weight: bold; color: #ff6b35; letter-spacing: 3px; padding: 15px; background: #f5f5f5; border-radius: 8px;">
-            MQD-XXXXXXXX
-          </div>
-        </div>
-
-        <div style="margin-bottom: 25px;">
-          <div style="font-size: 1rem; color: #666; margin-bottom: 10px;">Screen Name</div>
-          <input type="text" id="regScreenName" placeholder="Enter screen name (e.g., Counter 1)"
-            style="width: 100%; padding: 12px; font-size: 1.1rem; border: 2px solid #ddd; border-radius: 8px; box-sizing: border-box;" />
-        </div>
-
-        <div id="regStatus" style="margin-bottom: 25px; padding: 15px; border-radius: 8px; display: none;">
-          <span id="regStatusIcon" style="font-size: 1.5rem; margin-right: 10px;"></span>
-          <span id="regStatusText" style="font-size: 1.1rem;"></span>
-        </div>
-
-        <div id="regButtons">
-          <button id="registerBtn"
-            style="width: 100%; padding: 15px 30px; font-size: 1.2rem; background: #ff6b35; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">
-            Register Device
-          </button>
-        </div>
-
-        <div id="regCloseButtons" style="display: none;">
-          <button id="regCloseBtn"
-            style="width: 100%; padding: 15px 30px; font-size: 1.2rem; background: #4CAF50; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">
-            Continue to App
-          </button>
-        </div>
-      </div>
+  <div id="deviceIdModal" class="device-id-modal" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-labelledby="deviceIdModalTitle">
+    <div class="device-id-modal-inner">
+      <button type="button" class="device-id-modal-close" id="deviceIdModalClose" aria-label="Close">&times;</button>
+      <div class="device-id-modal-title" id="deviceIdModalTitle">Device ID</div>
+      <div id="deviceIdModalText" class="device-id-modal-code"></div>
+      <div id="deviceIdModalQr" class="device-id-modal-qr"></div>
+      <p class="device-id-modal-hint">Scan encodes this ID as plain text. Press <strong>9</strong> again or Close to
+        dismiss.</p>
     </div>
   </div>
 
@@ -2250,7 +2342,7 @@
             this.currentCounter = 1;
             this.lastServedCustomer = null; // Track last served customer
             this.currentDisplayedCustomer = null; // Track currently displayed customer
-            this.secondApiEnabled = true; // Enable subscribe API usage for real-time updates
+            this.secondApiEnabled = false; // subscribe/SSE off — queue data via waiting-customers polling only
             this.eventSource = null; // Store EventSource connection
             this.localQueueState = []; // Maintain local queue state for real-time updates
             this.secondApiPollingInterval = null; // Fallback polling interval
@@ -2266,9 +2358,19 @@
             this.firebaseCheckInterval = null; // Interval for checking Firebase
             this.firebaseCheckIntervalSeconds = 10; // Check Firebase every 10 seconds
             this.deviceCode = ""; // Unique device code for Firebase online detection
-            this.screenName = "Screen 1"; // Screen name for display and Firebase registration
-            this.screenDocRef = null; // Firebase document reference for this screen
-            this.isScreenRegistered = false; // Flag to track if screen is registered in Firebase
+            this.screenControlApiUrl = "";
+            this.screenControlApiKey = "";
+            this.screenBackendHeartbeatSeconds = 120;
+            this.lastScreenBackendHeartbeatAt = 0;
+            this._screenshotCaptureLock = false;
+            this._lastTelemetryCmsAssigned = "";
+            this._lastTelemetryCmsLayout = "";
+            this._lastTelemetryCmsTicker = null;
+            this._ticketDom = null;
+            this._waitingTickerFingerprint = "";
+            this._refreshWaitingDebounce = null;
+            this._lastClockSecond = -1;
+            this._lastDateString = "";
             // Update check URL - can be Firebase Hosting, HTTP server, or any static file host
             // Options:
             // - Firebase Hosting: "https://your-project.web.app/"
@@ -2277,8 +2379,8 @@
             // - Firebase Storage: "https://firebasestorage.googleapis.com/v0/b/BUCKET/o/" (requires special handling)
             this.updateCheckUrl = "https://studio-4604355629-9a458.web.app/"; // Firebase Hosting (recommended)
             this.useFirebaseStorage = false; // Set to false for Firebase Hosting/HTTP servers, true for Firebase Storage
-            this.currentVersion = "1.11"; // Current app version
-            this.currentVersionCode = 4; // Current version code
+            this.currentVersion = "3.10"; // Current app version
+            this.currentVersionCode = 8; // Current version code
 
             // Interval management
             this.demoInterval = null;
@@ -2309,317 +2411,6 @@
             localStorage.setItem('deviceCode', newCode);
             console.log('Generated new device code:', newCode);
             return newCode;
-          }
-
-          // Check if screen exists in Firebase based on deviceCode
-          // Uses the main/root-level "screens" collection
-          // Returns: 'found', 'not_found', or 'error'
-          async checkScreenRegistration() {
-            try {
-              // Check if Firebase is ready
-              if (!window.firebaseReady || !window.firebaseDb) {
-                console.log("Firebase not ready yet");
-                return 'error';
-              }
-
-              if (!this.deviceCode) {
-                console.warn("Device code not available");
-                return 'error';
-              }
-
-              var db = window.firebaseDb;
-
-              // Reference to main/root-level screens collection
-              var screensCollectionRef = db.collection("screens");
-
-              console.log("Checking for screen with deviceCode:", this.deviceCode);
-
-              // Query for existing screen with this deviceCode
-              var screenQuery = screensCollectionRef.where("deviceCode", "==", this.deviceCode);
-              var querySnapshot = await screenQuery.get();
-
-              if (!querySnapshot.empty) {
-                // Screen found - use existing document
-                var screenDoc = querySnapshot.docs[0];
-                this.screenDocRef = screenDoc.ref;
-                var screenData = screenDoc.data();
-
-                console.log("Found existing screen:", screenDoc.id, screenData);
-
-                // Update local settings from Firebase document
-                if (screenData.screenName) {
-                  this.screenName = screenData.screenName;
-                  localStorage.setItem('screenName', this.screenName);
-                }
-                if (screenData.screenId !== undefined) {
-                  this.screenId = parseInt(screenData.screenId) || this.screenId;
-                }
-
-                // Update online status
-                await this.screenDocRef.update({
-                  lastSeen: firebase.firestore.FieldValue.serverTimestamp(),
-                  isOnline: true
-                });
-
-                this.isScreenRegistered = true;
-                console.log("Screen found and loaded:", this.screenName);
-                return 'found';
-
-              } else {
-                console.log("Screen not found in Firebase for deviceCode:", this.deviceCode);
-                return 'not_found';
-              }
-
-            } catch (error) {
-              console.error("Error checking screen registration:", error);
-              return 'error';
-            }
-          }
-
-          // Perform actual registration to Firebase
-          async performRegistration(screenName) {
-            try {
-              if (!window.firebaseReady || !window.firebaseDb) {
-                throw new Error("Firebase not ready");
-              }
-
-              var db = window.firebaseDb;
-              var screensCollectionRef = db.collection("screens");
-
-              // Use provided screen name or default
-              this.screenName = screenName || this.screenName || "Screen 1";
-              localStorage.setItem('screenName', this.screenName);
-
-              // Create new screen document in main screens collection
-              var newScreenData = {
-                deviceCode: this.deviceCode,
-                screenName: this.screenName,
-                screenId: String(this.screenId),
-                status: "on",
-                isOnline: true,
-                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-                lastSeen: firebase.firestore.FieldValue.serverTimestamp()
-              };
-
-              var newDocRef = await screensCollectionRef.add(newScreenData);
-              this.screenDocRef = newDocRef;
-              this.isScreenRegistered = true;
-
-              console.log("Created new screen document:", newDocRef.id, newScreenData);
-              return { success: true, docId: newDocRef.id };
-
-            } catch (error) {
-              console.error("Error registering screen:", error);
-              return { success: false, error: error.message };
-            }
-          }
-
-          // Show registration modal
-          showRegistrationModal() {
-            var modal = document.getElementById("registrationModal");
-            if (!modal) return;
-
-            // Set device code display
-            var deviceCodeEl = document.getElementById("regDeviceCode");
-            if (deviceCodeEl) {
-              deviceCodeEl.textContent = this.deviceCode || "Loading...";
-            }
-
-            // Set default screen name
-            var screenNameInput = document.getElementById("regScreenName");
-            if (screenNameInput) {
-              screenNameInput.value = this.screenName || "Screen 1";
-            }
-
-            // Reset status
-            var statusEl = document.getElementById("regStatus");
-            if (statusEl) statusEl.style.display = "none";
-
-            // Show register button, hide close button
-            var regButtons = document.getElementById("regButtons");
-            var closeButtons = document.getElementById("regCloseButtons");
-            if (regButtons) regButtons.style.display = "block";
-            if (closeButtons) closeButtons.style.display = "none";
-
-            // Show modal
-            modal.style.display = "block";
-
-            // Setup event handlers
-            this.setupRegistrationHandlers();
-          }
-
-          // Hide registration modal
-          hideRegistrationModal() {
-            var modal = document.getElementById("registrationModal");
-            if (modal) {
-              modal.style.display = "none";
-            }
-          }
-
-          // Setup registration modal event handlers
-          setupRegistrationHandlers() {
-            var self = this;
-            var registerBtn = document.getElementById("registerBtn");
-            var closeBtn = document.getElementById("regCloseBtn");
-
-            if (registerBtn) {
-              // Remove old listeners
-              var newRegisterBtn = registerBtn.cloneNode(true);
-              registerBtn.parentNode.replaceChild(newRegisterBtn, registerBtn);
-
-              newRegisterBtn.addEventListener("click", async function () {
-                await self.handleRegistration();
-              });
-            }
-
-            if (closeBtn) {
-              // Remove old listeners
-              var newCloseBtn = closeBtn.cloneNode(true);
-              closeBtn.parentNode.replaceChild(newCloseBtn, closeBtn);
-
-              newCloseBtn.addEventListener("click", function () {
-                self.hideRegistrationModal();
-                self.startApp();
-              });
-            }
-          }
-
-          // Handle registration button click
-          async handleRegistration() {
-            var self = this;
-            var screenNameInput = document.getElementById("regScreenName");
-            var screenName = screenNameInput ? screenNameInput.value.trim() : "Screen 1";
-            var statusEl = document.getElementById("regStatus");
-            var statusIcon = document.getElementById("regStatusIcon");
-            var statusText = document.getElementById("regStatusText");
-            var regButtons = document.getElementById("regButtons");
-            var closeButtons = document.getElementById("regCloseButtons");
-            var registerBtn = document.getElementById("registerBtn");
-
-            // Show loading state
-            if (registerBtn) {
-              registerBtn.disabled = true;
-              registerBtn.textContent = "Registering...";
-            }
-
-            // Show status
-            if (statusEl) {
-              statusEl.style.display = "block";
-              statusEl.style.background = "#fff3cd";
-              statusEl.style.color = "#856404";
-            }
-            if (statusIcon) statusIcon.textContent = "⏳";
-            if (statusText) statusText.textContent = "Registering device...";
-
-            // Perform registration
-            var result = await this.performRegistration(screenName);
-
-            if (result.success) {
-              // Success
-              if (statusEl) {
-                statusEl.style.background = "#d4edda";
-                statusEl.style.color = "#155724";
-              }
-              if (statusIcon) statusIcon.textContent = "✅";
-              if (statusText) statusText.textContent = "Device registered successfully!";
-
-              // Hide register button, show close button
-              if (regButtons) regButtons.style.display = "none";
-              if (closeButtons) closeButtons.style.display = "block";
-
-            } else {
-              // Error
-              if (statusEl) {
-                statusEl.style.background = "#f8d7da";
-                statusEl.style.color = "#721c24";
-              }
-              if (statusIcon) statusIcon.textContent = "❌";
-              if (statusText) statusText.textContent = "Registration failed: " + result.error;
-
-              // Re-enable register button
-              if (registerBtn) {
-                registerBtn.disabled = false;
-                registerBtn.textContent = "Retry Registration";
-              }
-            }
-          }
-
-          // Start the app after registration
-          startApp() {
-            // Save settings
-            this.saveSettings();
-
-            // Update UI
-            document.querySelector(".branch-name-header").textContent = this.branchName;
-            this.updateCounter();
-            this.applyLayoutType();
-
-            // Start Firebase status check
-            this.startFirebaseStatusCheck();
-
-            // Load data
-            if (this.dataSource === "demo") {
-              this.loadDemoData();
-              this.startDemoInterval();
-              this.setOnlineStatus(true);
-            } else {
-              this.fetchQueueData().catch(function () { });
-              this.startLiveInterval();
-
-              // Start SSE stream
-              if (this.secondApiEnabled) {
-                var self = this;
-                setTimeout(function () {
-                  self.startSecondApiStream();
-                }, 2000);
-              }
-            }
-          }
-
-          // Update screen name and settings in Firebase
-          async updateScreenNameInFirebase(newName) {
-            try {
-              if (!this.screenDocRef) {
-                console.warn("Screen not registered yet, cannot update name");
-                return false;
-              }
-
-              // Update screen name
-              await this.screenDocRef.update({
-                screenName: newName,
-                screenId: String(this.screenId),
-                lastSeen: firebase.firestore.FieldValue.serverTimestamp()
-              });
-
-              this.screenName = newName;
-              localStorage.setItem('screenName', newName);
-              console.log("Screen name updated to:", newName);
-              return true;
-            } catch (error) {
-              console.error("Error updating screen name:", error);
-              return false;
-            }
-          }
-
-          // Update screen settings in Firebase (called when settings change)
-          async updateScreenSettingsInFirebase() {
-            try {
-              if (!this.screenDocRef) {
-                console.warn("Screen not registered yet, cannot update settings");
-                return false;
-              }
-
-              await this.screenDocRef.update({
-                screenId: String(this.screenId),
-                lastSeen: firebase.firestore.FieldValue.serverTimestamp()
-              });
-
-              console.log("Screen settings updated in Firebase");
-              return true;
-            } catch (error) {
-              console.error("Error updating screen settings:", error);
-              return false;
-            }
           }
 
           // Fallback copy method for older browsers/Android WebView
@@ -2662,12 +2453,6 @@
             if (this.layoutType === "split") body.classList.add("layout-split");
           }
 
-          setOnlineStatus(isOnline) {
-            const dot = document.querySelector(".status-indicator");
-            if (!dot) return;
-            dot.classList.remove("online", "offline");
-            dot.classList.add(isOnline ? "online" : "offline");
-          }
 
           init() {
             var self = this;
@@ -2686,6 +2471,23 @@
             // Initialize agent name display
             this.updateAgentNameDisplay();
 
+            // Load initial data and start appropriate interval FIRST (don't wait for Firebase)
+            if (this.dataSource === "demo") {
+              this.loadDemoData();
+              this.startDemoInterval();
+            } else {
+              // Use only waiting-customers endpoint
+              this.fetchQueueData().catch(function () { });
+              this.startLiveInterval();
+
+              // Start SSE stream for real-time updates
+              if (this.secondApiEnabled) {
+                setTimeout(function () {
+                  self.startSecondApiStream();
+                }, 2000); // Start after initial data load
+              }
+            }
+
             // Update demo mode badge visibility
             var demoBadge = document.getElementById('demoModeBadge');
             if (demoBadge) {
@@ -2698,52 +2500,65 @@
 
             // Initialize settings modal
             this.initSettingsModal();
+            this.ensureTicketDomRefs();
 
-            // Check device registration status after Firebase initializes
-            // This determines whether to show registration modal or start the app
+            // Start Firebase status checking AFTER everything else is initialized
+            // This ensures the app works even if Firebase fails
             setTimeout(function () {
-              self.checkAndHandleRegistration();
-            }, 1500);
+              self.startFirebaseStatusCheck();
+            }, 1000);
+
+            this.registerUnloadHeartbeat();
           }
 
-          // Check registration status and handle accordingly
-          async checkAndHandleRegistration() {
+          registerUnloadHeartbeat() {
             var self = this;
+            if (this._pagehideHooked) return;
+            this._pagehideHooked = true;
+            window.addEventListener("pagehide", function (ev) {
+              if (ev && ev.persisted) return;
+              self.sendOfflineHeartbeatKeepalive();
+            });
+          }
 
-            // Wait for Firebase to be ready
-            if (!window.firebaseReady || !window.firebaseDb) {
-              console.log("Waiting for Firebase to initialize...");
-              // Retry after a delay
-              setTimeout(function () {
-                self.checkAndHandleRegistration();
-              }, 1000);
-              return;
-            }
-
-            console.log("Checking device registration status...");
-
-            // Check if device is registered
-            var status = await this.checkScreenRegistration();
-
-            if (status === 'found') {
-              // Device is registered - start the app normally
-              console.log("Device is registered, starting app...");
-              this.startApp();
-            } else if (status === 'not_found') {
-              // Device not registered - show registration modal
-              console.log("Device not registered, showing registration modal...");
-              this.showRegistrationModal();
-            } else {
-              // Error checking registration - show registration modal anyway
-              console.log("Error checking registration, showing registration modal...");
-              this.showRegistrationModal();
-            }
+          sendOfflineHeartbeatKeepalive() {
+            var base = this.getScreenBackendBaseUrl();
+            if (!base || !this.screenControlApiKey || !this.deviceCode) return;
+            if (!this.accountId || !this.branchEndpoint) return;
+            var path =
+              "/api/accounts/" +
+              encodeURIComponent(this.accountId) +
+              "/branches/" +
+              encodeURIComponent(this.branchEndpoint) +
+              "/telemetry/heartbeat";
+            var url = base + path;
+            var body = JSON.stringify({
+              deviceCode: this.deviceCode,
+              screenId: String(this.screenId),
+              appVersion: this.currentVersion || "",
+              screenStatus: this.screenStatus || "",
+              offline: true,
+            });
+            try {
+              fetch(url, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: "Bearer " + this.screenControlApiKey,
+                },
+                body: body,
+                keepalive: true,
+              }).catch(function () { });
+            } catch (_e) { }
           }
 
           // Callback when Firebase becomes ready
           onFirebaseReady() {
             console.log("Firebase ready callback called");
-            // Registration check will be triggered by checkAndHandleRegistration
+            // Restart Firebase status check now that Firebase is ready
+            if (!this.firebaseCheckInterval) {
+              this.startFirebaseStatusCheck();
+            }
           }
 
           initializeCounterDisplay() {
@@ -2764,6 +2579,7 @@
               this.dataSource = settings.dataSource || "live";
               this.corsProxy = settings.corsProxy || "none";
               this.customProxyUrl = settings.customProxyUrl || "";
+              this.secondApiEnabled = settings.secondApiEnabled === true;
               this.counterId = settings.counterId || 1;
               // Sync Screen ID with Counter ID
               this.screenId = this.counterId;
@@ -2784,14 +2600,9 @@
                 this.screenId = this.counterId;
               }
               if (settings.firebaseCheckIntervalSeconds !== undefined) this.firebaseCheckIntervalSeconds = settings.firebaseCheckIntervalSeconds;
-
-              // Load screen name (stored separately for persistence across settings changes)
-              var storedScreenName = localStorage.getItem('screenName');
-              if (storedScreenName) {
-                this.screenName = storedScreenName;
-              } else if (settings.screenName) {
-                this.screenName = settings.screenName;
-              }
+              if (settings.screenControlApiUrl !== undefined) this.screenControlApiUrl = settings.screenControlApiUrl;
+              if (settings.screenControlApiKey !== undefined) this.screenControlApiKey = settings.screenControlApiKey;
+              if (settings.screenBackendHeartbeatSeconds !== undefined) this.screenBackendHeartbeatSeconds = settings.screenBackendHeartbeatSeconds;
 
               console.log("Settings loaded from localStorage:", settings); // Debug log
 
@@ -2810,6 +2621,35 @@
 
             // Always load device code (stored separately, never changes)
             this.deviceCode = this.getOrCreateDeviceCode();
+            this.applyEmbeddedScreenBackendDefaults();
+          }
+
+          applyEmbeddedScreenBackendDefaults() {
+            var emb =
+              typeof window.__EMBEDDED_SCREEN_DEFAULTS__ === "object" &&
+                window.__EMBEDDED_SCREEN_DEFAULTS__
+                ? window.__EMBEDDED_SCREEN_DEFAULTS__
+                : null;
+            if (!emb) return;
+            var url = emb.url != null ? String(emb.url).trim().replace(/\/+$/, "") : "";
+            var key = "";
+            var hb64 = emb.h != null ? String(emb.h).replace(/\s/g, "") : "";
+            if (hb64 && typeof atob === "function") {
+              try {
+                key = atob(hb64);
+              } catch (e) {
+                key = "";
+              }
+            }
+            if (!key && emb.apiKey != null) {
+              key = String(emb.apiKey).trim();
+            }
+            if (url && !String(this.screenControlApiUrl || "").trim()) {
+              this.screenControlApiUrl = url;
+            }
+            if (key && !String(this.screenControlApiKey || "").trim()) {
+              this.screenControlApiKey = key;
+            }
           }
 
           saveSettings() {
@@ -2827,10 +2667,26 @@
               customMessage: this.customMessage,
               messageDisplayMode: this.messageDisplayMode,
               screenId: this.screenId,
-              screenName: this.screenName,
               firebaseCheckIntervalSeconds: this.firebaseCheckIntervalSeconds,
+              screenControlApiUrl: this.screenControlApiUrl,
+              screenControlApiKey: this.screenControlApiKey,
+              screenBackendHeartbeatSeconds: this.screenBackendHeartbeatSeconds,
+              secondApiEnabled: this.secondApiEnabled,
             };
             localStorage.setItem("queueSettings", JSON.stringify(settings));
+          }
+
+          joinCustomCorsProxy(proxyBase, targetAbsoluteUrl) {
+            var b = String(proxyBase || "").trim().replace(/\/+$/, "");
+            if (!b) return targetAbsoluteUrl;
+            var enc = encodeURIComponent(targetAbsoluteUrl);
+            if (/[?&]url=\s*$/i.test(b) || b.endsWith("url=")) return b + enc;
+            if (/[?&]target=\s*$/i.test(b) || b.endsWith("target=")) return b + enc;
+            var q = b.indexOf("?");
+            if (q === -1) return b + "?url=" + enc;
+            if (q === b.length - 1) return b + "url=" + enc;
+            if (b.endsWith("&")) return b + "url=" + enc;
+            return b + "&url=" + enc;
           }
 
           updateApiUrl() {
@@ -2851,8 +2707,10 @@
                   break;
                 case "custom":
                   if (this.customProxyUrl) {
-                    primaryUrl =
-                      this.customProxyUrl + encodeURIComponent(primaryUrl);
+                    primaryUrl = this.joinCustomCorsProxy(
+                      this.customProxyUrl,
+                      primaryUrl
+                    );
                   }
                   break;
               }
@@ -2861,6 +2719,23 @@
             this.waitingApiUrlFull = primaryUrl;
 
             console.log("Waiting Customers API URL:", this.waitingApiUrlFull);
+          }
+
+          getScreenBackendBaseUrl() {
+            var manual = (this.screenControlApiUrl || "").trim().replace(/\/+$/, "");
+            if (manual) return manual;
+            var src = this.updateCheckUrl || "";
+            try {
+              var u = new URL(
+                src,
+                typeof window !== "undefined" && window.location
+                  ? window.location.href
+                  : "https://localhost/"
+              );
+              return (u.origin || "").replace(/\/+$/, "");
+            } catch (_e) {
+              return "";
+            }
           }
 
           // Interval management methods
@@ -2902,6 +2777,261 @@
             }
           }
 
+          loadHtml2CanvasOnce() {
+            if (typeof window.html2canvas === "function") return Promise.resolve();
+            return new Promise(function (resolve, reject) {
+              var s = document.createElement("script");
+              s.src =
+                "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";
+              s.onload = function () {
+                resolve();
+              };
+              s.onerror = function () {
+                reject(new Error("html2canvas load failed"));
+              };
+              document.head.appendChild(s);
+            });
+          }
+
+          async applyTelemetryCmsOverridesIfNeeded(tData) {
+            tData = tData || {};
+            var raw = tData.cmsAssignedScreenId;
+            if (raw == null || String(raw).trim() === "") {
+              this._lastTelemetryCmsAssigned = "";
+            } else {
+              var key = String(raw).trim();
+              var n = parseInt(key, 10);
+              if (!isNaN(n) && n >= 1) {
+                if (
+                  this._lastTelemetryCmsAssigned === key &&
+                  this.counterId === n &&
+                  this.screenId === n
+                ) {
+                  /* already aligned */
+                } else {
+                  this._lastTelemetryCmsAssigned = key;
+                  if (this.counterId !== n || this.screenId !== n) {
+                    this.counterId = n;
+                    this.screenId = n;
+                    this.saveSettings();
+                    var counterInput = document.getElementById("counterId");
+                    if (counterInput) counterInput.value = String(n);
+                    this.updateCounter();
+                    this.updateApiUrl();
+                    if (this.dataSource !== "demo") {
+                      this.fetchQueueData().catch(function () { });
+                    }
+                    console.log("Applied CMS-assigned counter/screen", n, "from telemetry");
+                  }
+                }
+              }
+            }
+
+            var ltRaw = tData.cmsLayoutType;
+            if (ltRaw == null || String(ltRaw).trim() === "") {
+              this._lastTelemetryCmsLayout = "";
+            } else {
+              var lt = String(ltRaw).trim().toLowerCase();
+              var allowed = { normal: 1, ultrawide: 1, vertical: 1, split: 1 };
+              if (allowed[lt]) {
+                if (this._lastTelemetryCmsLayout !== lt || this.layoutType !== lt) {
+                  if (this.layoutType !== lt) {
+                    this.layoutType = lt;
+                    this.saveSettings();
+                    var layoutEl = document.getElementById("layoutType");
+                    if (layoutEl) layoutEl.value = lt;
+                    this.applyLayoutType();
+                    console.log("Applied CMS layout type", lt, "from telemetry");
+                  }
+                  this._lastTelemetryCmsLayout = lt;
+                }
+              }
+            }
+
+            var visRaw = tData.cmsWaitingTickerVisible;
+            if (
+              visRaw === undefined ||
+              visRaw === null ||
+              (typeof visRaw === "string" && visRaw.trim() === "")
+            ) {
+              if (this._lastTelemetryCmsTicker !== null) {
+                this._lastTelemetryCmsTicker = null;
+                this.applyWaitingTickerVisibilityFromCms(false);
+              }
+            } else {
+              var wantShow =
+                visRaw === true ||
+                visRaw === "true" ||
+                visRaw === 1 ||
+                visRaw === "1";
+              var wantHide =
+                visRaw === false ||
+                visRaw === "false" ||
+                visRaw === 0 ||
+                visRaw === "0";
+              if (wantShow || wantHide) {
+                var showTick = wantShow;
+                if (this._lastTelemetryCmsTicker !== showTick) {
+                  this._lastTelemetryCmsTicker = showTick;
+                  this.applyWaitingTickerVisibilityFromCms(showTick);
+                }
+              }
+            }
+          }
+
+          applyWaitingTickerVisibilityFromCms(show) {
+            var waitingSection = document.querySelector(".waiting-section");
+            if (!waitingSection) return;
+            waitingSection.style.display = show ? "" : "none";
+            var container = document.querySelector(".container");
+            if (container && document.body.classList.contains("layout-split")) {
+              container.style.paddingBottom = show ? "20px" : "";
+            }
+          }
+
+          async maybeDeliverTelemetryScreenshot() {
+            var self = this;
+            if (!window.firebaseReady || !window.firebaseDb) return;
+            if (!self.deviceCode || !self.accountId || !self.branchEndpoint) return;
+
+            var db = window.firebaseDb;
+            var telRef = db
+              .collection("accounts")
+              .doc(self.accountId)
+              .collection("branches")
+              .doc(self.branchEndpoint)
+              .collection("telemetry")
+              .doc(self.deviceCode);
+            var telSnap;
+            try {
+              telSnap = await telRef.get();
+            } catch (e) {
+              console.warn(
+                "Telemetry read failed (needs Firestore read on telemetry/" +
+                self.deviceCode +
+                "):",
+                e && e.message ? e.message : e
+              );
+              return;
+            }
+            if (!telSnap.exists) return;
+            var tData = telSnap.data() || {};
+            await self.applyTelemetryCmsOverridesIfNeeded(tData);
+
+            var base = self.getScreenBackendBaseUrl();
+            if (!base || !self.screenControlApiKey) return;
+            if (self._screenshotCaptureLock) return;
+
+            var token = tData.screenshotCaptureToken || "";
+            if (!token) return;
+            var ack = localStorage.getItem("telemetryScreenshotAckToken") || "";
+            if (token === ack) return;
+
+            self._screenshotCaptureLock = true;
+            var path =
+              "/api/accounts/" +
+              encodeURIComponent(self.accountId) +
+              "/branches/" +
+              encodeURIComponent(self.branchEndpoint) +
+              "/telemetry/screenshot";
+            try {
+              await self.loadHtml2CanvasOnce();
+              var canvas = await window.html2canvas(document.body, {
+                scale: 0.4,
+                useCORS: true,
+                logging: false,
+              });
+              var imageBase64 = canvas.toDataURL("image/png");
+              var res = await fetch(base + path, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: "Bearer " + self.screenControlApiKey,
+                },
+                body: JSON.stringify({
+                  deviceCode: self.deviceCode,
+                  deliverToken: token,
+                  imageBase64: imageBase64,
+                }),
+              });
+              if (res.ok) {
+                localStorage.setItem("telemetryScreenshotAckToken", token);
+              } else {
+                var errText = "upload_http_" + res.status;
+                try {
+                  var tx = await res.text();
+                  if (tx) errText = (errText + ":" + tx).slice(0, 450);
+                } catch (_t) { }
+                await fetch(base + path, {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    Authorization: "Bearer " + self.screenControlApiKey,
+                  },
+                  body: JSON.stringify({
+                    deviceCode: self.deviceCode,
+                    deliverToken: token,
+                    error: errText,
+                  }),
+                });
+                localStorage.setItem("telemetryScreenshotAckToken", token);
+              }
+            } catch (e) {
+              console.warn("Telemetry screenshot error", e);
+              try {
+                await fetch(base + path, {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    Authorization: "Bearer " + self.screenControlApiKey,
+                  },
+                  body: JSON.stringify({
+                    deviceCode: self.deviceCode,
+                    deliverToken: token,
+                    error:
+                      "capture_failed:" + (e && e.message ? e.message : String(e)),
+                  }),
+                });
+                localStorage.setItem("telemetryScreenshotAckToken", token);
+              } catch (_e2) { }
+            } finally {
+              self._screenshotCaptureLock = false;
+            }
+          }
+
+          maybeScreenBackendHeartbeat() {
+            var self = this;
+            var base = self.getScreenBackendBaseUrl();
+            if (!base || !self.screenControlApiKey || !self.accountId || !self.branchEndpoint)
+              return;
+            var now = Date.now();
+            var minGap = (self.screenBackendHeartbeatSeconds || 120) * 1000;
+            if (self.lastScreenBackendHeartbeatAt && now - self.lastScreenBackendHeartbeatAt < minGap)
+              return;
+            self.lastScreenBackendHeartbeatAt = now;
+            var path =
+              "/api/accounts/" +
+              encodeURIComponent(self.accountId) +
+              "/branches/" +
+              encodeURIComponent(self.branchEndpoint) +
+              "/telemetry/heartbeat";
+            fetch(base + path, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: "Bearer " + self.screenControlApiKey,
+              },
+              body: JSON.stringify({
+                deviceCode: self.deviceCode,
+                screenId: String(self.screenId),
+                appVersion: self.currentVersion || "",
+                screenStatus: self.screenStatus || "",
+              }),
+            }).catch(function (e) {
+              console.warn("Screen backend heartbeat failed", e);
+            });
+          }
+
           // Firebase status check methods
           async checkFirebaseScreenStatus() {
             try {
@@ -2939,106 +3069,49 @@
                 console.warn("Branch document", this.branchEndpoint, "not found in Firebase for account", this.accountId);
               }
 
-              // Use stored screen document reference if available (from registration)
-              // Otherwise, query by deviceCode
-              var screenDocRef = this.screenDocRef;
-              var screenDoc = null;
+              // Query screens subcollection: accounts/{accountId}/branches/{branchEndpoint}/screens
+              // Filter by screenId field to find the matching screen document
+              var screensCollectionRef = db.collection("accounts").doc(this.accountId).collection("branches").doc(this.branchEndpoint).collection("screens");
 
-              if (screenDocRef) {
-                // Use existing document reference (faster)
-                screenDoc = await screenDocRef.get();
-                if (!screenDoc.exists) {
-                  // Document was deleted, need to re-register
-                  console.warn("Screen document was deleted, re-registering...");
-                  this.screenDocRef = null;
-                  this.isScreenRegistered = false;
-                  await this.registerOrFindScreen();
-                  return;
-                }
-              } else if (this.deviceCode) {
-                // Try to find by deviceCode (screen not yet registered)
-                var screensCollectionRef = db.collection("accounts")
-                  .doc(this.accountId)
-                  .collection("branches")
-                  .doc(this.branchEndpoint)
-                  .collection("screens");
+              // Query for screen where screenId field matches
+              var screenQuery = screensCollectionRef.where("screenId", "==", String(this.screenId));
+              var querySnapshot = await screenQuery.get();
 
-                var screenQuery = screensCollectionRef.where("deviceCode", "==", this.deviceCode);
-                var querySnapshot = await screenQuery.get();
-
-                if (!querySnapshot.empty) {
-                  screenDoc = querySnapshot.docs[0];
-                  this.screenDocRef = screenDoc.ref;
-                  this.isScreenRegistered = true;
-                  console.log("Found screen by deviceCode during status check");
-                }
-              }
-
-              if (screenDoc && screenDoc.exists) {
+              if (!querySnapshot.empty) {
+                // Get the first matching document
+                var screenDoc = querySnapshot.docs[0];
                 var data = screenDoc.data();
-                var newStatus = (data.status || "on").toLowerCase().trim();
+                var newStatus = (data.status || "off").toLowerCase().trim();
                 var newAgentName = data.agent || ""; // Get agent name from Firebase
-
-                // Update screen name if changed in Firebase
-                if (data.screenName && data.screenName !== this.screenName) {
-                  this.screenName = data.screenName;
-                  localStorage.setItem('screenName', this.screenName);
-                }
 
                 // Update agent name if changed
                 if (this.agentName !== newAgentName) {
                   this.agentName = newAgentName;
                   this.updateAgentNameDisplay();
-                  console.log("Agent name updated to:", newAgentName);
                 }
 
                 // Update status if changed
                 if (this.screenStatus !== newStatus) {
-                  var oldStatus = this.screenStatus;
                   this.screenStatus = newStatus;
-                  console.log("Screen status changed from", oldStatus, "to:", newStatus);
-
-                  // Update display based on new status
                   this.updateDisplayBasedOnStatus();
                 }
-
-                // Update device online status in Firebase (heartbeat)
-                this.updateDeviceOnlineStatus(screenDoc.ref);
               } else {
-                // Screen not found - try to register
-                if (!this.isScreenRegistered) {
-                  console.log("Screen not registered, attempting registration...");
-                  await this.registerOrFindScreen();
-                } else {
-                  console.warn("Screen document not found, defaulting to 'on'");
-                  // Default to "on" if document doesn't exist (screen should still work)
+                console.warn("Screen document with screenId", this.screenId, "not found in Firebase, defaulting to 'off'");
+                // Default to "off" if document doesn't exist
+                if (this.screenStatus !== "off") {
+                  this.screenStatus = "off";
+                  this.updateDisplayBasedOnStatus();
                 }
               }
+
+              await this.maybeDeliverTelemetryScreenshot();
             } catch (error) {
               console.error("Error checking Firebase screen status:", error);
-              // On error, keep current status (don't change to off)
-              // This ensures the screen stays "on" even if Firebase connection is lost
-              console.log("Firebase connection error - keeping current screen status:", this.screenStatus);
-            }
-          }
-
-          // Update device online status in Firebase (heartbeat)
-          async updateDeviceOnlineStatus(screenDocRef) {
-            try {
-              if (!screenDocRef || !this.deviceCode) {
-                return;
+              // On error, default to "off" status
+              if (this.screenStatus !== "off") {
+                this.screenStatus = "off";
+                this.updateDisplayBasedOnStatus();
               }
-
-              // Update the screen document with device online info
-              await screenDocRef.update({
-                deviceCode: this.deviceCode,
-                lastSeen: firebase.firestore.FieldValue.serverTimestamp(),
-                isOnline: true
-              });
-
-              console.log("Device online status updated - Code:", this.deviceCode);
-            } catch (error) {
-              console.error("Error updating device online status:", error);
             }
           }
 
@@ -3061,12 +3134,16 @@
 
             // Initial check after a short delay to allow Firebase to initialize
             setTimeout(function () {
-              self.checkFirebaseScreenStatus();
+              Promise.resolve(self.checkFirebaseScreenStatus()).finally(function () {
+                self.maybeScreenBackendHeartbeat();
+              });
             }, 1000);
 
             // Set up interval for periodic checks
             this.firebaseCheckInterval = setInterval(function () {
-              self.checkFirebaseScreenStatus();
+              Promise.resolve(self.checkFirebaseScreenStatus()).finally(function () {
+                self.maybeScreenBackendHeartbeat();
+              });
             }, self.firebaseCheckIntervalSeconds * 1000);
           }
 
@@ -3088,8 +3165,26 @@
             }
           }
 
+          ensureTicketDomRefs() {
+            if (this._ticketDom) return;
+            this._ticketDom = {
+              currentTicket: document.getElementById("currentTicket"),
+              staffName: document.getElementById("staffName"),
+              callTime: document.getElementById("callTime"),
+              currentTicketSection: document.querySelector(".current-ticket-section"),
+              ticketCenterSection: document.querySelector(".ticket-center-section"),
+              ticketRightSection: document.querySelector(".ticket-right-section"),
+              statusIndicator: document.querySelector(".status-indicator"),
+              ticketLabel: document.querySelector(".current-ticket-label"),
+              firebaseAgentName: document.getElementById("firebaseAgentName"),
+            };
+          }
+
           updateAgentNameDisplay() {
-            var agentNameElement = document.getElementById("firebaseAgentName");
+            this.ensureTicketDomRefs();
+            var agentNameElement =
+              (this._ticketDom && this._ticketDom.firebaseAgentName) ||
+              document.getElementById("firebaseAgentName");
             if (agentNameElement) {
               if (this.agentName && this.agentName.trim() !== "") {
                 agentNameElement.textContent = this.agentName;
@@ -3233,8 +3328,7 @@
                   data: data.data || []
                 };
 
-                // Update status based on data
-                this.setOnlineStatus(queueData.status === "success");
+                // Process queue data
                 this.processQueueData(queueData);
                 return queueData;
               }
@@ -3284,19 +3378,12 @@
               }
 
               const result = await response.json();
-              console.log("HTTP function response:", JSON.stringify(result));
 
               // Check if response contains queue data directly (queueData field or status/data fields)
               if (result.success && result.queueData) {
-                // Process the queue data from queueData field
-                console.log("Processing queue data from HTTP response (queueData):", result.queueData);
-                this.setOnlineStatus(result.queueData.status === "success");
                 this.processQueueData(result.queueData);
                 return true;
               } else if (result.status === "success" && result.data) {
-                // Process the queue data directly from response (status/data fields)
-                console.log("Processing queue data from HTTP response (direct):", result);
-                this.setOnlineStatus(true);
                 this.processQueueData(result);
                 return true;
               } else if (result.success) {
@@ -3317,70 +3404,41 @@
           }
 
           async fetchQueueData() {
-            // Direct API call - primary method
+            var controller = new AbortController();
+            var timeoutId = setTimeout(function () {
+              controller.abort();
+            }, 10000);
             try {
-              const controller = new AbortController();
-              const timeoutId = setTimeout(function () { controller.abort(); }, 10000); // 10s timeout
-
-              // Append cache-busting param to avoid intermediary/browser caches
-              const sep = this.waitingApiUrlFull.includes("?") ? "&" : "?";
-              const url = this.waitingApiUrlFull + sep + "_ts=" + Date.now();
-
-              const response = await fetch(url, {
+              var sep = this.waitingApiUrlFull.includes("?") ? "&" : "?";
+              var url = this.waitingApiUrlFull + sep + "_ts=" + Date.now();
+              var response = await fetch(url, {
                 method: "GET",
                 cache: "no-store",
-                headers: {
-                  Accept: "application/json",
-                },
+                headers: { Accept: "application/json" },
                 signal: controller.signal,
               });
-
-              clearTimeout(timeoutId);
-
               if (!response.ok) {
                 throw new Error("HTTP error! status: " + response.status);
               }
-
-              const data = await response.json();
-              // Update status based on API payload
-              this.setOnlineStatus(data && data.status === "success");
+              var data = await response.json();
               this.processQueueData(data);
-              return; // Success - exit early
             } catch (error) {
-              // Direct API failed - try Firebase as fallback
-              this.setOnlineStatus(false);
-              
               if (error.name === "AbortError") {
                 console.warn("Waiting customers request timed out");
-              } else if (error.message && error.message.includes("CORS")) {
-                console.warn("CORS error detected. Trying Firebase as fallback...");
               } else {
                 console.warn(
-                  "Waiting customers API error:",
+                  "Waiting customers (direct) failed — often CORS when origin is null/file or Mashreq omits ACAO:",
                   error.message || error
                 );
               }
-
-              // Try Firebase as fallback (only if accountId is set)
-              if (this.accountId && this.branchEndpoint) {
-                try {
-                  // First try Firebase HTTP function
-                  const httpSuccess = await this.fetchQueueDataViaHTTP();
-                  if (httpSuccess) {
-                    return; // Success via Firebase HTTP function
-                  }
-                  
-                  // If HTTP function fails, try reading directly from Firebase
-                  const firebaseData = await this.fetchQueueDataFromFirebase();
-                  if (firebaseData) {
-                    return; // Success via Firebase direct read
-                  }
-                  
-                  console.warn("All methods failed: direct API, Firebase HTTP function, and Firebase direct read");
-                } catch (fbError) {
-                  console.warn("Firebase fallback also failed:", fbError);
-                }
+              var ok = await this.fetchQueueDataViaHTTP();
+              if (!ok) {
+                console.warn(
+                  "Waiting customers: Cloud Function fetchQueueDataHTTP fallback did not return usable data."
+                );
               }
+            } finally {
+              clearTimeout(timeoutId);
             }
           }
 
@@ -3581,23 +3639,16 @@
           }
 
           processSecondApiData(data) {
-            // Process the second API data - new format with individual events
-            console.log("Processing second API data:", data);
-
             if (!data || !data.type) {
-              console.log("No valid event data received");
               return;
             }
 
-            // Handle different event types
             switch (data.type) {
               case "remove-waiting-customer":
                 this.handleRemoveWaitingCustomer(data);
-                // Also handle as customer assigned to show data
                 this.handleCustomerAssigned(data);
                 break;
               case "heartbeat":
-                console.log("Received heartbeat from API");
                 break;
               case "add-waiting-customer":
                 this.handleAddWaitingCustomer(data);
@@ -3609,7 +3660,7 @@
                 this.handleCallCustomer(data);
                 break;
               default:
-                console.log("Unknown event type:", data.type);
+                if (window.QD_VERBOSE) console.log("Unknown event type:", data.type);
             }
           }
 
@@ -3635,39 +3686,15 @@
               this.lastUpdateByCounter[counter] = ts;
               return true;
             }
-            console.log(
-              "Skipping stale event for counter",
-              counter,
-              "ts:",
-              ts,
-              "last:",
-              last
-            );
             return false;
           }
 
           handleRemoveWaitingCustomer(eventData) {
-            console.log("Processing remove-waiting-customer event:", eventData);
-            console.log(
-              "Our counter ID:",
-              this.counterId,
-              "Type:",
-              typeof this.counterId
-            );
-
             if (!eventData.body) {
-              console.log("No body data in event");
               return;
             }
 
             const customer = eventData.body;
-            console.log("Customer data:", customer);
-            console.log(
-              "Customer counter:",
-              customer.counter,
-              "Type:",
-              typeof customer.counter
-            );
 
             // Remove from local queue state
             var index = -1;
@@ -3679,59 +3706,34 @@
             }
             if (index >= 0) {
               this.localQueueState.splice(index, 1);
-              console.log("Removed customer from queue:", customer.token);
             }
 
             // Check if this customer is for our counter
             if (customer.counter === this.counterId) {
               if (!this.shouldUpdateForCounter(customer.counter, customer))
                 return;
-              console.log("✅ Customer is for our counter:", this.counterId);
 
-              // If customer was called out, they become last served
               if (customer.calledOut === true) {
-                console.log("Customer was called out, updating last served");
                 this.updateLastServed(customer);
               }
 
-              // Update current ticket if this customer is currently being served
               if (customer.calledOut === true) {
-                console.log(
-                  "Updating current ticket with customer:",
-                  customer.token
-                );
                 this.updateCurrentTicket(customer);
               } else {
-                console.log(
-                  "Customer was removed and not called out, clearing current ticket"
-                );
-                // If customer was removed and not called out, clear current ticket
                 this.updateCurrentTicket(null);
               }
-            } else {
-              console.log(
-                "❌ Customer is for different counter:",
-                customer.counter,
-                "our counter:",
-                this.counterId
-              );
             }
 
-            // Refresh waiting queue display
             this.refreshWaitingQueueDisplay();
           }
 
           handleAddWaitingCustomer(eventData) {
-            console.log("Processing add-waiting-customer event:", eventData);
-
             if (!eventData.body) {
-              console.log("No body data in add event");
               return;
             }
 
             const customer = eventData.body;
 
-            // Add to local queue state if not already present
             var exists = false;
             for (var i = 0; i < this.localQueueState.length; i++) {
               if (this.localQueueState[i].token === customer.token) {
@@ -3742,16 +3744,12 @@
 
             if (!exists) {
               this.localQueueState.push(customer);
-              console.log("Added new customer to queue:", customer.token);
               this.refreshWaitingQueueDisplay();
             }
           }
 
           handleUpdateWaitingCustomer(eventData) {
-            console.log("Processing update-waiting-customer event:", eventData);
-
             if (!eventData.body) {
-              console.log("No body data in update event");
               return;
             }
 
@@ -3767,13 +3765,9 @@
             }
 
             if (index >= 0) {
-              // Update existing customer in queue
               this.localQueueState[index] = customer;
-              console.log("Updated customer in queue:", customer.token);
             } else {
-              // Add if not found
               this.localQueueState.push(customer);
-              console.log("Added customer to queue:", customer.token);
             }
 
             // If customer is assigned to our counter, update display
@@ -3797,99 +3791,41 @@
           }
 
           handleCallCustomer(eventData) {
-            console.log("Processing call-customer event:", eventData);
-            console.log(
-              "Our counter ID:",
-              this.counterId,
-              "Type:",
-              typeof this.counterId
-            );
-
             if (!eventData.body) {
-              console.log("No body data in call event");
               return;
             }
 
             const customer = eventData.body;
-            console.log("Customer data:", customer);
-            console.log(
-              "Customer counter:",
-              customer.counter,
-              "Type:",
-              typeof customer.counter
-            );
 
-            // Check if this customer is for our counter
             if (customer.counter === this.counterId) {
               if (!this.shouldUpdateForCounter(customer.counter, customer))
                 return;
-              console.log("✅ Customer called for our counter:", this.counterId);
 
-              // If we had a previous customer, mark them as last served
               if (
                 this.lastServedCustomer &&
                 this.lastServedCustomer.token !== customer.token
               ) {
-                console.log(
-                  "Updating last served customer:",
-                  this.lastServedCustomer.token
-                );
                 this.updateLastServed(this.lastServedCustomer);
               }
 
-              // Update current customer
               this.lastServedCustomer = customer;
-              console.log(
-                "Updating current ticket with customer:",
-                customer.token
-              );
               this.updateCurrentTicket(customer);
-            } else {
-              console.log(
-                "❌ Customer called for different counter:",
-                customer.counter,
-                "our counter:",
-                this.counterId
-              );
             }
           }
 
           // Handle case where customer is assigned to counter but not called out yet
           handleCustomerAssigned(eventData) {
-            console.log("Processing customer assigned event:", eventData);
-            console.log(
-              "Our counter ID:",
-              this.counterId,
-              "Type:",
-              typeof this.counterId
-            );
-
             if (!eventData.body) {
-              console.log("No body data in event");
               return;
             }
 
             const customer = eventData.body;
-            console.log("Customer data:", customer);
-            console.log(
-              "Customer counter:",
-              customer.counter,
-              "Type:",
-              typeof customer.counter
-            );
 
-            // Check if this customer is for our counter
             if (customer.counter === this.counterId) {
               if (!this.shouldUpdateForCounter(customer.counter, customer))
                 return;
-              console.log("✅ Customer assigned to our counter:", this.counterId);
 
-              // Show customer even if not called out yet
               if (customer.calledOut === false) {
-                console.log(
-                  "Customer assigned but not called out yet, showing as waiting"
-                );
-                // Use Object.assign instead of spread for ES5 compatibility
                 var waitingCustomer = {};
                 for (var key in customer) {
                   if (customer.hasOwnProperty(key)) {
@@ -3900,16 +3836,8 @@
                 waitingCustomer.staffName = "Waiting for call";
                 this.updateCurrentTicket(waitingCustomer);
               } else {
-                console.log("Customer is called out, showing as active");
                 this.updateCurrentTicket(customer);
               }
-            } else {
-              console.log(
-                "❌ Customer assigned to different counter:",
-                customer.counter,
-                "our counter:",
-                this.counterId
-              );
             }
           }
 
@@ -3950,8 +3878,6 @@
           }
 
           processQueueData(data) {
-            console.log("Processing queue data:", data); // Debug log
-
             if (data.status !== "success" || !data.data) {
               console.error("Invalid data format:", data);
               return;
@@ -3959,7 +3885,6 @@
 
             var customers = data.data;
             var self = this;
-            console.log("Customers data:", customers); // Debug log
 
             // Sync local queue state with fresh data
             this.localQueueState = [];
@@ -3999,16 +3924,6 @@
               return c.calledOut === false && c.token !== currentToken;
             });
 
-            console.log(
-              "Called customer for counter",
-              this.counterId,
-              ":",
-              calledCustomer
-            ); // Debug log
-            console.log("Assigned (fallback) customer:", assignedCustomer); // Debug log
-            console.log("Last served customer:", this.lastServedCustomer); // Debug log
-            console.log("Waiting customers:", waitingCustomers); // Debug log
-
             // Update the currently displayed customer (preserve calledOut updates if same token)
             if (currentForDisplay) {
               if (
@@ -4042,15 +3957,19 @@
           }
 
           updateCurrentTicket(customer, forceOffDuty) {
-            // Default parameter ES5 compatible
             if (forceOffDuty === undefined) forceOffDuty = false;
-            const ticketElement = document.getElementById("currentTicket");
-            const staffElement = document.getElementById("staffName");
-            const callTimeElement = document.getElementById("callTime");
-            const currentTicketSection = document.querySelector(".current-ticket-section");
-            const ticketCenterSection = document.querySelector(".ticket-center-section");
-            const ticketRightSection = document.querySelector(".ticket-right-section");
-            const statusIndicator = document.querySelector(".status-indicator");
+            this.ensureTicketDomRefs();
+            var d = this._ticketDom;
+            const ticketElement = d.currentTicket;
+            const staffElement = d.staffName;
+            const callTimeElement = d.callTime;
+            const currentTicketSection = d.currentTicketSection;
+            const ticketCenterSection = d.ticketCenterSection;
+            const ticketRightSection = d.ticketRightSection;
+            const statusIndicator = d.statusIndicator;
+            const ticketLabelEl = d.ticketLabel;
+            const agentNameEl = d.firebaseAgentName;
+            if (!ticketElement || !staffElement || !callTimeElement) return;
 
             // Check if screen is off (from Firebase) or force off-duty mode
             const isOffDuty = forceOffDuty || this.screenStatus === "off";
@@ -4074,9 +3993,8 @@
               document.body.classList.add("off-duty-mode");
 
               // Hide "NOW SERVING" label and other elements
-              const ticketLabel = document.querySelector(".current-ticket-label");
-              if (ticketLabel) {
-                ticketLabel.style.display = "none";
+              if (ticketLabelEl) {
+                ticketLabelEl.style.display = "none";
               }
               if (ticketRightSection) {
                 ticketRightSection.classList.add("hidden");
@@ -4086,10 +4004,8 @@
                 statusIndicator.classList.add("hidden");
                 statusIndicator.style.display = "none";
               }
-              // Hide agent name when counter is closed
-              const agentNameElement = document.getElementById("firebaseAgentName");
-              if (agentNameElement) {
-                agentNameElement.style.display = "none";
+              if (agentNameEl) {
+                agentNameEl.style.display = "none";
               }
 
               // Display custom message (from Firebase or settings)
@@ -4112,9 +4028,8 @@
               document.body.classList.remove("off-duty-mode");
 
               // Show all elements
-              const ticketLabel = document.querySelector(".current-ticket-label");
-              if (ticketLabel) {
-                ticketLabel.style.display = "";
+              if (ticketLabelEl) {
+                ticketLabelEl.style.display = "";
               }
               if (ticketCenterSection) {
                 ticketCenterSection.classList.remove("hidden");
@@ -4169,9 +4084,8 @@
 
                 // Hide "NOW SERVING" label and other elements
                 // Don't hide ticketCenterSection - we need it to display the message
-                const ticketLabel = document.querySelector(".current-ticket-label");
-                if (ticketLabel) {
-                  ticketLabel.style.display = "none";
+                if (ticketLabelEl) {
+                  ticketLabelEl.style.display = "none";
                 }
                 if (ticketRightSection) {
                   ticketRightSection.classList.add("hidden");
@@ -4198,9 +4112,8 @@
                 document.body.classList.remove("off-duty-mode");
 
                 // Hide "NOW SERVING" label only
-                const ticketLabel = document.querySelector(".current-ticket-label");
-                if (ticketLabel) {
-                  ticketLabel.style.display = "none";
+                if (ticketLabelEl) {
+                  ticketLabelEl.style.display = "none";
                 }
                 // Keep right section visible (last served info)
                 if (ticketRightSection) {
@@ -4238,22 +4151,48 @@
             }
 
             if (waitingCustomers.length === 0) {
-              ticker.innerHTML =
-                '<div class="ticket-item">No customers waiting</div>';
+              if (this._waitingTickerFingerprint !== "0|") {
+                this._waitingTickerFingerprint = "0|";
+                if (ticker) {
+                  ticker.innerHTML =
+                    '<div class="ticket-item">No customers waiting</div>';
+                }
+              }
               if (waitingCountEl) waitingCountEl.textContent = "(0)";
               return;
             }
 
-            // Shuffle waitingCustomers for random placement (only for non-split layout)
             var displayCustomers = waitingCustomers.slice();
-            if (!isSplitLayout) {
-              for (var i = displayCustomers.length - 1; i > 0; i--) {
-                var j = Math.floor(Math.random() * (i + 1));
-                var temp = displayCustomers[i];
-                displayCustomers[i] = displayCustomers[j];
-                displayCustomers[j] = temp;
-              }
+            displayCustomers.sort(function (a, b) {
+              var ta = (a.walkInTime || "").localeCompare(b.walkInTime || "");
+              if (ta !== 0) return ta;
+              return (a.token || "").localeCompare(b.token || "");
+            });
+
+            var fp =
+              (isSplitLayout ? "1" : "0") +
+              ":" +
+              waitingCustomers.length +
+              ":" +
+              displayCustomers
+                .map(function (c) {
+                  return (
+                    (c.token || "") +
+                    "/" +
+                    (c.counter || 0) +
+                    "/" +
+                    (c.calledOut ? "1" : "0") +
+                    "/" +
+                    (c.staffName || "")
+                  );
+                })
+                .join(",");
+            if (fp === this._waitingTickerFingerprint) {
+              if (waitingCountEl)
+                waitingCountEl.textContent = "(" + waitingCustomers.length + ")";
+              return;
             }
+            this._waitingTickerFingerprint = fp;
 
             // Create ticket elements
             var ticketElements = displayCustomers.map(function (customer, idx) {
@@ -4272,6 +4211,8 @@
               var animStyle = isSplitLayout ? '' : 'animation-delay:' + delay + 's';
               return '<div class="ticket-wrap" style="' + animStyle + '"><div class="ticket-item ' + (isHighlighted ? "assigned" : "") + '"><span class="ticket-token">' + customer.token + '</span>' + staffLine + badge + '</div></div>';
             });
+
+            if (!ticker) return;
 
             // For split layout, duplicate content for seamless infinite scrolling
             if (isSplitLayout && ticketElements.length > 0) {
@@ -4297,17 +4238,24 @@
           }
 
           refreshWaitingQueueDisplay() {
-            // Filter waiting customers (not called out, not currently displayed)
-            var currentToken = this.currentDisplayedCustomer ? this.currentDisplayedCustomer.token : null;
-            var waitingCustomers = [];
-            for (var i = 0; i < this.localQueueState.length; i++) {
-              var c = this.localQueueState[i];
-              if (c.calledOut === false && c.token !== currentToken) {
-                waitingCustomers.push(c);
-              }
+            var self = this;
+            if (self._refreshWaitingDebounce) {
+              clearTimeout(self._refreshWaitingDebounce);
             }
-
-            this.updateWaitingQueue(waitingCustomers);
+            self._refreshWaitingDebounce = setTimeout(function () {
+              self._refreshWaitingDebounce = null;
+              var currentToken = self.currentDisplayedCustomer
+                ? self.currentDisplayedCustomer.token
+                : null;
+              var waitingCustomers = [];
+              for (var i = 0; i < self.localQueueState.length; i++) {
+                var c = self.localQueueState[i];
+                if (c.calledOut === false && c.token !== currentToken) {
+                  waitingCustomers.push(c);
+                }
+              }
+              self.updateWaitingQueue(waitingCustomers);
+            }, 150);
           }
 
           updateCounter() {
@@ -4354,14 +4302,26 @@
 
           updateTimestamp() {
             const now = new Date();
+            var sec = now.getSeconds();
+            var currentTimeEl = document.getElementById("currentTime");
+            var currentDateEl = document.getElementById("currentDate");
+            var lastUpdatedEl = document.getElementById("lastUpdated");
 
-            // Update header time and date
-            const timeString = now.toLocaleTimeString("en-US", {
-              hour12: false,
-              hour: "2-digit",
-              minute: "2-digit",
-              second: "2-digit",
-            });
+            if (sec !== this._lastClockSecond) {
+              this._lastClockSecond = sec;
+              const timeString = now.toLocaleTimeString("en-US", {
+                hour12: false,
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+              });
+              if (currentTimeEl) {
+                currentTimeEl.textContent = timeString;
+              }
+              if (lastUpdatedEl) {
+                lastUpdatedEl.textContent = "Last updated: " + timeString;
+              }
+            }
 
             const dateString = now.toLocaleDateString("en-US", {
               weekday: "long",
@@ -4369,19 +4329,11 @@
               month: "long",
               day: "numeric",
             });
-
-            const currentTimeEl = document.getElementById("currentTime");
-            const currentDateEl = document.getElementById("currentDate");
-            const lastUpdatedEl = document.getElementById("lastUpdated");
-
-            if (currentTimeEl) {
-              currentTimeEl.textContent = timeString;
-            }
-            if (currentDateEl) {
-              currentDateEl.textContent = dateString;
-            }
-            if (lastUpdatedEl) {
-              lastUpdatedEl.textContent = "Last updated: " + timeString;
+            if (dateString !== this._lastDateString) {
+              this._lastDateString = dateString;
+              if (currentDateEl) {
+                currentDateEl.textContent = dateString;
+              }
             }
           }
 
@@ -4472,6 +4424,22 @@
                     // Fallback for older browsers/Android WebView
                     self.copyToClipboardFallback(deviceCodeInput);
                   }
+                }
+              });
+            }
+
+            var fillHostBtn = document.getElementById("screenControlFillHostBtn");
+            if (fillHostBtn) {
+              fillHostBtn.addEventListener("click", function () {
+                var input = document.getElementById("screenControlApiUrl");
+                if (!input) return;
+                try {
+                  input.value = new URL(
+                    self.updateCheckUrl || "",
+                    window.location.href
+                  ).origin;
+                } catch (_e) {
+                  input.value = "";
                 }
               });
             }
@@ -4704,22 +4672,12 @@
             // Display device code (read-only)
             document.getElementById("deviceCode").value = this.deviceCode || "";
 
-            // Display screen name
-            document.getElementById("screenName").value = this.screenName || "Screen 1";
-
-            // Update registration status indicator
-            var statusIndicator = document.getElementById("screenRegistrationStatus");
-            if (statusIndicator) {
-              if (this.isScreenRegistered) {
-                statusIndicator.textContent = "Registered ✓";
-                statusIndicator.style.background = "#4CAF50";
-                statusIndicator.style.color = "white";
-              } else {
-                statusIndicator.textContent = "Not Registered";
-                statusIndicator.style.background = "#ff9800";
-                statusIndicator.style.color = "white";
-              }
-            }
+            var scUrl = document.getElementById("screenControlApiUrl");
+            var scKey = document.getElementById("screenControlApiKey");
+            var scHb = document.getElementById("screenBackendHeartbeatSeconds");
+            if (scUrl) scUrl.value = this.screenControlApiUrl || "";
+            if (scKey) scKey.value = this.screenControlApiKey || "";
+            if (scHb) scHb.value = this.screenBackendHeartbeatSeconds || 120;
 
             // Show modal
             modal.style.display = "block";
@@ -4762,7 +4720,10 @@
                   break;
                 case "custom":
                   if (customProxyUrl) {
-                    primaryUrl = customProxyUrl + encodeURIComponent(primaryUrl);
+                    primaryUrl = this.joinCustomCorsProxy(
+                      customProxyUrl,
+                      primaryUrl
+                    );
                   }
                   break;
               }
@@ -4802,13 +4763,12 @@
               parseInt(document.getElementById("apiInterval").value) || 5;
             this.firebaseCheckIntervalSeconds =
               parseInt(document.getElementById("firebaseCheckInterval").value) || 10;
-
-            // Get screen name and check if it changed
-            var newScreenName = document.getElementById("screenName").value || "Screen 1";
-            var screenNameChanged = newScreenName !== this.screenName;
-            this.screenName = newScreenName;
-            localStorage.setItem('screenName', this.screenName);
-
+            var scUrlEl = document.getElementById("screenControlApiUrl");
+            var scKeyEl = document.getElementById("screenControlApiKey");
+            var scHbEl = document.getElementById("screenBackendHeartbeatSeconds");
+            this.screenControlApiUrl = scUrlEl ? (scUrlEl.value || "").trim() : "";
+            this.screenControlApiKey = scKeyEl ? (scKeyEl.value || "").trim() : "";
+            this.screenBackendHeartbeatSeconds = scHbEl ? parseInt(scHbEl.value, 10) || 120 : 120;
             this.corsProxy = document.getElementById("corsProxy").value;
             this.customProxyUrl = document.getElementById("customProxyUrl").value;
             this.customMessage = document.getElementById("customMessage").value || "";
@@ -4849,25 +4809,6 @@
             this.updateCounter(); // Update counter display
             this.applyLayoutType();
 
-            // Update screen settings in Firebase if registered
-            if (this.isScreenRegistered) {
-              var self = this;
-              if (screenNameChanged) {
-                this.updateScreenNameInFirebase(this.screenName).then(function (success) {
-                  if (success) {
-                    console.log("Screen name updated in Firebase");
-                  }
-                });
-              } else {
-                // Update other settings (branch, counter, etc.)
-                this.updateScreenSettingsInFirebase().then(function (success) {
-                  if (success) {
-                    console.log("Screen settings synced to Firebase");
-                  }
-                });
-              }
-            }
-
             // Restart Firebase status check with new settings
             this.stopFirebaseStatusCheck();
             this.startFirebaseStatusCheck();
@@ -4889,13 +4830,12 @@
                 this.apiInterval,
                 "second interval"
               ); // Debug log
+              this.stopSecondApiStream();
               this.startLiveInterval();
               // Initial fetch
               this.fetchQueueData().catch(function () { });
 
-              // Restart SSE stream if enabled
               if (this.secondApiEnabled) {
-                this.stopSecondApiStream();
                 var self = this;
                 setTimeout(function () {
                   self.startSecondApiStream();
@@ -5491,6 +5431,104 @@
           }
         });
 
+        // Device ID + QR on "9" (keyboard / Android remote)
+        (function () {
+          function isTypingTarget(el) {
+            return (
+              el &&
+              (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)
+            );
+          }
+
+          function getDeviceIdString() {
+            var qm = window.queueManager;
+            var id = qm && qm.deviceCode ? String(qm.deviceCode).trim() : "";
+            if (!id) {
+              try {
+                id = (localStorage.getItem("deviceCode") || "").trim();
+              } catch (_e) {
+                id = "";
+              }
+            }
+            return id;
+          }
+
+          function closeDeviceIdModal() {
+            var m = document.getElementById("deviceIdModal");
+            var qr = document.getElementById("deviceIdModalQr");
+            if (!m) return;
+            m.classList.remove("open");
+            m.setAttribute("aria-hidden", "true");
+            if (qr) qr.innerHTML = "";
+          }
+
+          function openDeviceIdModal() {
+            var m = document.getElementById("deviceIdModal");
+            var textEl = document.getElementById("deviceIdModalText");
+            var qrEl = document.getElementById("deviceIdModalQr");
+            if (!m || !textEl || !qrEl) return;
+            var id = getDeviceIdString();
+            textEl.textContent = id || "(no device ID)";
+            qrEl.innerHTML = "";
+            if (id && typeof QRCode === "function") {
+              try {
+                var minDim = Math.min(window.innerWidth, window.innerHeight);
+                var insetEach = Math.max(18, Math.min(48, Math.floor(minDim * 0.09)));
+                var cap = minDim - insetEach * 2 - 88;
+                var side = Math.min(200, Math.max(128, Math.floor(cap)));
+                new QRCode(qrEl, {
+                  text: id,
+                  width: side,
+                  height: side,
+                  colorDark: "#111111",
+                  colorLight: "#ffffff",
+                  correctLevel: QRCode.CorrectLevel.M,
+                });
+              } catch (err) {
+                console.error("QRCode:", err);
+                qrEl.innerHTML =
+                  '<p style="color:#888;margin:0;font-size:1rem;">QR could not be generated</p>';
+              }
+            } else if (id) {
+              qrEl.innerHTML =
+                '<p style="color:#888;margin:0;font-size:1rem;">QR library not loaded</p>';
+            }
+            m.classList.add("open");
+            m.setAttribute("aria-hidden", "false");
+          }
+
+          function toggleDeviceIdModal() {
+            var m = document.getElementById("deviceIdModal");
+            if (!m) return;
+            if (m.classList.contains("open")) closeDeviceIdModal();
+            else openDeviceIdModal();
+          }
+
+          document.addEventListener("keydown", function (event) {
+            if (event.key === "9" || event.keyCode === 57 || event.keyCode === 105) {
+              if (isTypingTarget(document.activeElement)) return;
+              event.preventDefault();
+              toggleDeviceIdModal();
+            }
+            if (event.key === "Escape" || event.keyCode === 27) {
+              var dm = document.getElementById("deviceIdModal");
+              if (dm && dm.classList.contains("open")) {
+                event.preventDefault();
+                closeDeviceIdModal();
+              }
+            }
+          });
+
+          var btnClose = document.getElementById("deviceIdModalClose");
+          if (btnClose) btnClose.addEventListener("click", closeDeviceIdModal);
+          var shell = document.getElementById("deviceIdModal");
+          if (shell) {
+            shell.addEventListener("click", function (e) {
+              if (e.target === shell) closeDeviceIdModal();
+            });
+          }
+        })();
+
         // 4-press "0" key to open settings (works with keyboard and Android remote)
         (function () {
           var zeroPressCount = 0;
@@ -5741,7 +5779,6 @@
               if (newSource === 'demo') {
                 window.queueManager.loadDemoData();
                 window.queueManager.startDemoInterval();
-                window.queueManager.setOnlineStatus(true);
               } else {
                 window.queueManager.fetchQueueData().catch(function () { });
                 window.queueManager.startLiveInterval();
